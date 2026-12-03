@@ -411,11 +411,11 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
             <img class="icon" src="assets/apps/lashflow-icon.png" width="60" height="60" alt="Ícone do app LashFlow" loading="lazy">
             <div><h3>LashFlow</h3><p class="plat">iPhone · Android</p></div>
           </div>
-          <p class="desc">Agenda, anamnese digital com assinatura da cliente e histórico de atendimentos, tudo no celular da lash designer. Beta grátis, já na versão 1.3.0.</p>
-          <div class="badges"><span class="badge b-warn">Beta grátis</span></div>
+          <p class="desc">Agenda, anamnese digital com assinatura da cliente e histórico de atendimentos, tudo no celular da lash designer. Já na App Store, versão 1.3.0.</p>
+          <div class="badges"><span class="badge b-ok live">Na App Store</span><span class="badge b-warn">Android em teste</span></div>
           <ol class="tl">
             <li class="done">Site novo no ar</li>
-            <li class="now"><b>iPhone</b> <code>1.3.0</code> reenviado à Apple em 15/11 com os ajustes pedidos na revisão; build 20 no TestFlight</li>
+            <li class="done"><b>iPhone</b> <code>1.3.0</code> aprovado pela Apple e na App Store</li>
             <li class="now"><b>Android</b> em teste fechado na Google Play</li>
             <li>Planos via Stripe (conta própria criada), em preparação</li>
           </ol>
@@ -425,7 +425,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
             <img src="assets/apps/lashflow-3.webp?v=20261017" alt="Terceira tela do app LashFlow" loading="lazy" onerror="this.remove()">
           </div>
           <div class="links">
-            <a href="https://testflight.apple.com/join/G9wFGhkK" target="_blank" rel="noopener" data-beta-app="lashflow">Beta iPhone</a>
+            <a href="https://apps.apple.com/br/app/lashflow-agenda-do-est%C3%BAdio/id6820820431" target="_blank" rel="noopener">App Store</a>
+            <a href="#beta" data-beta-app="lashflow" hidden>Beta Android</a>
             <a href="https://lashflow.com.br" target="_blank" rel="noopener">lashflow.com.br</a>
           </div>
         </article>
@@ -790,8 +791,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
   var APPS = [
     { id: "blindado", name: "Blindado", icon: "assets/apps/blindado-icon.png", open: true, platforms: ["android"],
       note: "Android (iPhone, iPad e Mac já na App Store)" },
-    { id: "lashflow", name: "LashFlow", icon: "assets/apps/lashflow-icon.png", open: true, platforms: ["iphone"],
-      testflight: "https://testflight.apple.com/join/G9wFGhkK", note: "iPhone (Android em teste fechado)" },
+    { id: "lashflow", name: "LashFlow", icon: "assets/apps/lashflow-icon.png", open: true, platforms: ["android"],
+      note: "Android (iPhone já na App Store)" },
     { id: "estacione", name: "Estacione Fácil", icon: "assets/apps/estacione-icon.png", open: true, platforms: ["android"],
       note: "Android (iPhone já na App Store)" },
     { id: "movase", name: "Movase", icon: "assets/apps/movase-icon.png", open: false, platforms: [], note: "já está nas lojas" },
