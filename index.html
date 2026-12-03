@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* Sai do navegador embutido do Instagram */
+/* Sai do navegador embutido do Instagram (direct e copiar resumo funcionam melhor fora dele) */
 (function () {
   var ua = navigator.userAgent || '';
   if (!/Instagram|FBAN|FBAV/i.test(ua)) return;
@@ -16,920 +16,648 @@
     location.replace('x-safari-https://' + host + path);
   }
 })();
-document.documentElement.className += ' js';
 </script>
-<title>Guilherme Santos · Crio apps e sites</title>
-<meta name="description" content="Guilherme Santos (@guike.zip), engenheiro de software em Curitiba/PR. Crio apps iOS e Android e sites para empresas e empreendedores, do desenho à publicação nas lojas.">
-<meta name="theme-color" content="#0b0e17">
+<title>O seu negócio no celular do seu cliente · guike.zip</title>
+<meta name="description" content="Apps para iPhone e Android, sites e sistemas sob medida, com automação e IA onde fizer sentido. Tudo no seu nome, pagamento por etapas e proposta por escrito.">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="canonical" href="https://guike-zip.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Guilherme Santos · Crio apps e sites">
-<meta property="og:description" content="Apps iOS e Android e sites, do desenho à publicação nas lojas. Veja os projetos em andamento.">
+<meta property="og:title" content="Apps, sites e sistemas inteligentes para o seu negócio">
+<meta property="og:description" content="Do primeiro rascunho à loja, com automação e IA onde faz sentido. Veja os apps que eu criei e chame no direct.">
 <meta property="og:url" content="https://guike-zip.github.io/">
-<meta property="og:image" content="https://guike-zip.github.io/assets/guia-do-zero-ao-app-publicado.png">
+<meta property="og:image" content="https://guike-zip.github.io/servicos/img/blindado-1-inicio.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://guike-zip.github.io/">
-<link rel="alternate" hreflang="pt-BR" href="https://guike-zip.github.io/">
-<link rel="alternate" hreflang="en-US" href="https://guike-zip.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://guike-zip.github.io/">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Guike · Apps e Sites","url":"https://guike-zip.github.io/","sameAs":["https://instagram.com/guike.zip","https://www.linkedin.com/in/guilherme-av-santos/"],"areaServed":"BR","description":"Apps para iPhone e Android, sites e sistemas sob medida, com automação e inteligência artificial."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:oklch(0.15 0.02 265);
-  --surface:oklch(0.2 0.025 265);
-  --surface-2:oklch(0.25 0.03 265);
-  --fg:oklch(0.96 0.01 265);
-  --muted:oklch(0.76 0.02 265);
-  --border:oklch(1 0 0 / .11);
-  --accent:oklch(0.83 0.14 195);
-  --accent-hi:oklch(0.9 0.12 195);
-  --on-accent:oklch(0.16 0.03 265);
-  --ok:oklch(0.84 0.16 155); --ok-bg:oklch(0.32 0.07 155);
-  --warn:oklch(0.87 0.14 85); --warn-bg:oklch(0.34 0.06 85);
-  --info:oklch(0.84 0.1 245); --info-bg:oklch(0.32 0.07 245);
-  --prep:oklch(0.84 0.12 305); --prep-bg:oklch(0.32 0.08 305);
-  --display:"SF Pro Display","Segoe UI Variable Display","Avenir Next","Helvetica Neue",system-ui,sans-serif;
-  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r:20px; --wrap:1160px;
+  --bg:#f5f4f0; --ink:#111114; --ink-2:#4a4a52; --card:#fff; --sand:#e6e3dc; --line:#dcd8cf;
+  --iaura:#3f73ad; --iaura-deep:#2c5a8e; --movase:#e8700f; --movase-deep:#a84d00; --blindado:#16894a; --blindado-deep:#0f6a38;
+  --r-sm:24px; --r-md:32px; --r-lg:40px; --pill:999px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow:0 1px 0 rgba(17,17,20,.04),0 12px 32px -16px rgba(17,17,20,.18);
+  --shadow-up:0 2px 0 rgba(17,17,20,.04),0 28px 56px -24px rgba(17,17,20,.28);
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-p{text-wrap:pretty}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:var(--s6)}
+@media(min-width:1024px){section{padding-block:var(--s7)}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--pill);z-index:100}
+.skip:focus{top:16px}
+[hidden]{display:none!important}
 
-/* fundo 3D */
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s}
-.gl #gl{opacity:1}
-.gl.past #gl{opacity:0}
-.fallback{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.gl .fallback{display:none}
-.fallback i{position:absolute;border-radius:50%;border:1px solid var(--border);right:-8vmax;top:50%;translate:0 -50%;animation:spin 40s linear infinite}
-.fallback i:nth-child(1){width:34vmax;height:34vmax}
-.fallback i:nth-child(2){width:52vmax;height:52vmax;animation-duration:70s;animation-direction:reverse}
-.fallback i:nth-child(3){width:70vmax;height:70vmax;animation-duration:100s}
-.fallback i::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--b,var(--accent));top:12%;left:50%;box-shadow:0 0 24px var(--b,var(--accent))}
-.fallback i:nth-child(2)::after{--b:#f58220}.fallback i:nth-child(3)::after{--b:#E5A9B4}
-.fallback::before{content:"";position:absolute;right:-10vmax;top:50%;translate:0 -50%;width:40vmax;height:40vmax;border-radius:50%;background:radial-gradient(circle,oklch(0.5 0.12 250 / .35),transparent 65%)}
-@keyframes spin{to{rotate:360deg}}
-main,header.top,footer{position:relative;z-index:1}
+/* type */
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:var(--s2)}
+.h-xl{font-size:clamp(44px,9.2vw,112px);line-height:.94;letter-spacing:-.045em;font-weight:900}
+.h-lg{font-size:clamp(36px,6vw,72px);line-height:.98;letter-spacing:-.04em;font-weight:850}
+.h-md{font-size:clamp(24px,3vw,32px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--ink-2);max-width:56ch}
+.grad{background:linear-gradient(95deg,var(--iaura) 0%,#7a5fa0 48%,var(--movase) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.od-nowrap{white-space:nowrap}
 
-/* nav */
-header.top{position:sticky;top:0;z-index:20;background:oklch(0.15 0.02 265 / .72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:60px}
-.brand{font:700 1.1rem var(--display);text-decoration:none;letter-spacing:-.02em;padding:10px 0}
-.brand span{color:var(--muted);font-weight:500}
-.nav ul{display:flex;gap:6px;list-style:none;padding:0}
-.nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:.92rem;color:var(--muted);transition:background .2s,color .2s}
-.nav ul a:hover{background:var(--surface-2);color:var(--fg)}
-@media(max-width:760px){.nav ul{display:none}}
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-left:8px;border:1px solid var(--border);border-radius:999px;font:600 .8rem var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--muted);transition:background .2s,color .2s}.lang:hover{background:var(--surface-2);color:var(--fg)}.nav nav{margin-left:auto}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--pill);font:inherit;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s}
+.btn-main{background:var(--ink);color:#fff}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(17,17,20,.55);background:#000;color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn-lg{min-height:60px;padding:0 36px;font-size:18px}
+.od-icon{width:var(--od-icon-size,1.25em);height:var(--od-icon-size,1.25em);flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 .98rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
-.btn .ar{transition:transform .25s}
-.btn:hover .ar{transform:translateX(4px)}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:var(--accent-hi);color:var(--on-accent);box-shadow:0 8px 30px oklch(0.83 0.14 195 / .35);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--fg);border-color:oklch(1 0 0 / .28)}
-.btn-ghost:hover{background:var(--surface-2);border-color:oklch(1 0 0 / .5);color:var(--fg)}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.04em;text-decoration:none}
+.brand span{color:var(--ink-2);font-weight:700}
+.nav{display:none;gap:28px;font-weight:600;font-size:16px}
+.nav a{text-decoration:none;color:var(--ink-2);padding:8px 0}
+.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.nav{display:flex}}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* hero */
-.hero{min-height:calc(100svh - 60px);display:flex;align-items:center;padding:56px 0 72px}
-.hero-inner{max-width:620px}
-.id{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.id img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border);outline:2px solid oklch(0.83 0.14 195 / .6);outline-offset:3px}
-.id span{font:500 .98rem var(--mono);color:var(--muted)}
-.hero h1{font-size:clamp(2.9rem,9.5vw,6rem);font-weight:800;margin-bottom:22px}
-.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--muted);max-width:34em;margin-bottom:34px}
-.hero p.lead b{color:var(--fg);font-weight:600}
-.scrim{position:absolute;inset:0;background:linear-gradient(90deg,oklch(0.15 0.02 265 / .75),transparent 70%);z-index:-1;pointer-events:none}
-@media(max-width:760px){.scrim{background:linear-gradient(0deg,oklch(0.15 0.02 265 / .9) 35%,transparent)}.hero{align-items:flex-end}}
-.hero-wrap,section,footer{position:relative;z-index:1}
+.hero{padding-top:var(--s5);padding-bottom:var(--s6)}
+.hero-grid{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:var(--s4)}}
+.hero h1{margin-bottom:var(--s3)}
+.hero .lead{margin-bottom:var(--s4)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hero-note{margin-top:var(--s3);font-size:15px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,20px);align-items:center;padding:var(--s2) 0}
+.phone{position:relative;aspect-ratio:9/19.2;border-radius:clamp(18px,3.4vw,40px);padding:clamp(3px,.7vw,8px);background:linear-gradient(160deg,#3a3a3d,#1b1b1e 50%,#09090b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),var(--shadow-up);transition:transform .35s var(--ease)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:clamp(15px,2.8vw,32px);overflow:hidden;background:var(--tint,#222)}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .screen::after{content:"";position:absolute;top:2.2%;left:50%;width:30%;height:2.8%;transform:translateX(-50%);background:#000;border-radius:var(--pill)}
+.phone.p1{--tint:var(--iaura);transform:translateY(20px)}
+.phone.p2{--tint:var(--blindado);transform:translateY(-16px)}
+.phone.p3{--tint:var(--movase);transform:translateY(20px)}
+@media(hover:hover){.phone:hover{transform:translateY(-10px)!important}}
+.phone .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(11px,1.6vw,20px);letter-spacing:-.02em;text-align:center;padding:8px}
 
-/* seções */
-section{padding:96px 0;position:relative}
-.eyebrow{font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-.sec-head{max-width:46em;margin-bottom:48px}
-.sec-head h2{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:750;margin-bottom:14px}
-.sec-head p{color:var(--muted);font-size:1.08rem}
-.solid{background:linear-gradient(var(--bg),oklch(0.17 0.025 265) 12%,oklch(0.17 0.025 265) 88%,var(--bg))}
+/* proof strip */
+.strip{padding-block:var(--s4);border-block:1px solid var(--line);background:var(--card)}
+.strip .wrap{display:grid;gap:var(--s3)}
+@media(min-width:1024px){.strip .wrap{grid-template-columns:auto 1fr;align-items:center;gap:var(--s5)}}
+.strip-label{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--pill);background:var(--bg);font-weight:700;font-size:15px;border:1px solid var(--line)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.guar{display:grid;gap:12px;margin-top:var(--s2)}
+@media(min-width:700px){.guar{grid-template-columns:repeat(3,1fr)}}
+.guar div{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:16px;line-height:1.35}
+.guar .od-icon{--od-icon-size:24px;margin-top:2px}
 
-/* projetos */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;list-style:none;padding:0}
-.cards>li{display:flex;perspective:1100px}
-.cards>li.feat{grid-column:1/-1}
-.card{--brand:#6b9bd1;position:relative;width:100%;display:flex;flex-direction:column;gap:18px;padding:28px;background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--brand),transparent 75%)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),oklch(1 0 0 / .08),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
-.card:hover{border-color:oklch(1 0 0 / .22);box-shadow:0 24px 60px -20px #000}
-.card:hover::after{opacity:1}
-.feat .card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px 40px}
-.feat .card .col-r{display:flex;flex-direction:column;justify-content:center}
-@media(max-width:900px){.cards{grid-template-columns:1fr}.feat .card{display:flex}}
-.c-head{display:flex;gap:16px;align-items:center}
-.icon{flex:none;width:60px;height:60px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px var(--border),0 10px 30px -8px var(--brand)}
-.mono-ic{display:grid;place-items:center;background:var(--brand);color:var(--on-accent);font:800 1.15rem var(--display)}
-.c-head h3{font-size:1.7rem;font-weight:750}
-.plat{font:.78rem var(--mono);color:var(--muted);margin-top:2px}
-.desc{color:var(--muted)}
-.desc b{color:var(--fg);font-weight:600}
-.badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:700 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.b-ok{background:var(--ok-bg);color:var(--ok)}
-.b-warn{background:var(--warn-bg);color:var(--warn)}
-.b-info{background:var(--info-bg);color:var(--info)}
-.b-prep{background:var(--prep-bg);color:var(--prep)}
-.live::before{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-.tl{list-style:none;padding:0 0 0 22px;position:relative;display:grid;gap:12px}
-.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--border)}
-.tl li{position:relative;font-size:.94rem;color:var(--muted)}
-.tl li::before{content:"";position:absolute;left:-22px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid oklch(1 0 0 / .35)}
-.tl li.done::before{background:var(--ok);border-color:var(--ok)}
-.tl li.now::before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in oklab,var(--brand) 30%,transparent)}
-.tl li.now{color:var(--fg)}
-.tl b{color:var(--fg);font-weight:600}
-.tl code,.chip{font:.8rem var(--mono)}
-.tl code{background:var(--surface-2);color:var(--fg);padding:1px 7px;border-radius:6px}
-.stack{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:4px 11px;border:1px solid var(--border);border-radius:999px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid oklch(1 0 0 / .22);font:600 .88rem var(--body);text-decoration:none;transition:background .2s,border-color .2s}
-.links a[hidden]{display:none}
-.links a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.links a::after{content:"↗";margin-left:8px;font-size:.9em;transition:transform .2s}
-.links a:hover::after{transform:translate(2px,-2px)}
-.soon{font-size:.88rem;color:var(--muted);min-height:44px;display:flex;align-items:center}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
-.shots img{width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface)}
-.shots-ph{display:grid;place-items:center;aspect-ratio:16/7;border:1px dashed oklch(1 0 0 / .22);border-radius:12px;color:var(--muted);font:.8rem var(--mono);text-align:center;padding:12px}
+/* problem cards */
+.sec-head{max-width:820px;margin-bottom:var(--s5)}
+.sec-head .lead{margin-top:var(--s2)}
+.pcards{display:grid;gap:var(--s3)}
+@media(min-width:800px){.pcards{grid-template-columns:repeat(2,1fr)}}
+.pcard{background:var(--card);border-radius:var(--r-md);padding:clamp(24px,3vw,40px);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease);display:flex;flex-direction:column;gap:var(--s2)}
+@media(hover:hover){.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-up)}}
+.pcard .ico{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--cd)}
+.pcard .ico .od-icon{--od-icon-size:28px}
+.pcard .prob{font-size:15px;font-weight:700;color:var(--ink-2);display:flex;gap:8px}
+.pcard .prob b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--line)}
+.pcard p{color:var(--ink-2)}
+.pcard .sol{color:var(--ink);font-weight:600}
 
-/* beta */
-.beta-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-@media(max-width:900px){.beta-wrap{grid-template-columns:1fr;gap:32px}}
-.beta-intro p{color:var(--muted);margin-bottom:14px}
-.beta-intro .priv{font-size:.86rem;border-left:2px solid var(--border);padding-left:14px}
-.beta-card{padding:28px;background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);border:1px solid var(--border);border-radius:var(--r)}
-.bf-field{display:grid;gap:8px;margin-bottom:22px;border:0;padding:0;min-width:0}
-.bf-field>label,.bf-field>legend{font:600 .95rem var(--body);padding:0}
-.bf-all{justify-self:start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid oklch(1 0 0 / .22);background:transparent;color:var(--fg);font:600 .88rem var(--body);cursor:pointer}
-.bf-all:hover{background:var(--surface-2)}
-.bf-hint{font-size:.84rem;color:var(--muted)}
-.bf-apps{display:grid;gap:10px}
-.bf-app{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 14px;border:1px solid var(--border);border-radius:14px;cursor:pointer;background:var(--surface);transition:border-color .2s,background .2s}
-.bf-app:hover{border-color:oklch(1 0 0 / .3)}
-.bf-app:has(input:checked){border-color:var(--accent);background:color-mix(in oklab,var(--accent) 10%,var(--surface))}
-.bf-app:has(input:disabled){opacity:.55;cursor:not-allowed}
-.bf-app input{width:22px;height:22px;accent-color:var(--accent);flex:none}
-.bf-app img{width:36px;height:36px;border-radius:9px;flex:none}
-.bf-app b{display:block;font-weight:650}
-.bf-app small{color:var(--muted);font-size:.82rem}
-.bf-row{display:flex;gap:10px;flex-wrap:wrap}
-.bf-choice{display:inline-flex;gap:10px;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--border);border-radius:999px;cursor:pointer;background:var(--surface)}
-.bf-choice:has(input:checked){border-color:var(--accent);background:color-mix(in oklab,var(--accent) 10%,var(--surface))}
-.bf-choice input{accent-color:var(--accent);width:18px;height:18px}
-.bf-input{width:100%;min-height:52px;padding:0 16px;font:1rem var(--body);color:var(--fg);background:var(--surface);border:1px solid oklch(1 0 0 / .22);border-radius:14px}
-.bf-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.bf-consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;font-size:.92rem;color:var(--muted)}
-.bf-consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
-.bf-consent a{color:var(--accent)}
-.bf-err{color:oklch(0.8 0.15 25);font-size:.86rem}
-[aria-invalid="true"]{border-color:oklch(0.8 0.15 25)!important}
-.bf-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.bf-status{margin-top:18px}
-.bf-status:focus{outline:none}
-.bf-ok{padding:20px;border:1px solid var(--ok);border-radius:14px;background:var(--ok-bg)}
-.bf-ok h3{font-size:1.3rem;margin-bottom:10px}
-.bf-ok ul{list-style:none;padding:0;display:grid;gap:14px;margin-top:12px}
-.bf-ok li span{display:block;color:var(--muted);font-size:.92rem;margin-bottom:6px}
-.bf-info{color:var(--muted)}
-.bf-fail{padding:14px 16px;border:1px solid oklch(0.8 0.15 25);border-radius:14px}
-.bf-direct{margin-top:14px;font-size:.86rem;color:var(--muted)}
-.bf-direct a{color:var(--accent)}
-.btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+/* diagnostic */
+.diag{background:var(--sand);border-radius:var(--r-lg);padding:clamp(24px,5vw,64px);display:grid;gap:var(--s5)}
+@media(min-width:1024px){.diag{grid-template-columns:.8fr 1.2fr}}
+.diag fieldset{border:0;padding:0;margin:0 0 var(--s4)}
+.diag legend{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:var(--s2);padding:0}
+.opts{display:grid;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 20px;border-radius:var(--r-sm);background:var(--card);font-weight:600;border:2px solid transparent;transition:border-color .2s,transform .2s var(--ease)}
+.opt span::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-2);flex:none;transition:all .2s}
+.opt input:checked+span{border-color:var(--ink)}
+.opt input:checked+span::before{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.opt:hover span{transform:translateX(4px)}}
+.result{background:var(--card);border-radius:var(--r-md);padding:clamp(24px,3vw,40px);align-self:start;position:sticky;top:96px}
+.result .empty{color:var(--ink-2)}
+.result .tag{display:inline-block;padding:6px 14px;border-radius:var(--pill);background:var(--bg);font-weight:700;font-size:14px;margin-bottom:var(--s2)}
+.result h3{margin-bottom:8px}
+.result .price{font-weight:800;font-size:20px;margin-bottom:var(--s2)}
+.result .why{color:var(--ink-2);margin-bottom:var(--s3)}
+.result .acts{display:flex;flex-wrap:wrap;gap:12px}
+.result .status{margin-top:var(--s2);font-size:15px;font-weight:600;color:var(--blindado-deep);min-height:24px}
+.result textarea{width:100%;margin-top:12px;border-radius:var(--r-sm);border:2px solid var(--line);padding:14px;font:inherit;font-size:15px;min-height:130px;background:var(--bg)}
 
-/* constrói */
-.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;padding:0;margin-bottom:40px}
-.offer li{padding:26px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);transition:transform .25s,border-color .25s}
-.offer li:hover{transform:translateY(-4px);border-color:oklch(1 0 0 / .25)}
-.offer .n{font:600 .8rem var(--mono);color:var(--muted);display:block;margin-bottom:18px}
-.offer h3{font-size:1.28rem;font-weight:700;margin-bottom:8px;letter-spacing:-.015em}
-.offer p{color:var(--muted);font-size:.96rem}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+/* apps */
+.app{display:grid;gap:var(--s4);align-items:center;background:var(--card);border-radius:var(--r-lg);padding:clamp(24px,4vw,56px);margin-bottom:var(--s3);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.app::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 16%,transparent),transparent);pointer-events:none}
+@media(min-width:900px){.app{grid-template-columns:1fr 1fr;gap:var(--s6)}.app.flip .app-shots{order:-1}}
+.app-tag{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--cd);margin-bottom:var(--s2)}
+.app-tag img{width:44px;height:44px;border-radius:12px;background:var(--c)}
+.app h3{margin-bottom:var(--s2)}
+.app p{color:var(--ink-2);max-width:46ch;margin-bottom:var(--s3)}
+.app .links{display:flex;flex-wrap:wrap;gap:12px}
+.app .btn{min-height:48px;font-size:16px}
+.app .btn-app{background:var(--cd);color:#fff}
+.app .btn-app:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px var(--cd);color:#fff}
+.app-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,16px);max-width:520px;margin-inline:auto;width:100%;position:relative}
+.app-shots .phone:nth-child(2){transform:translateY(-14px)}
+.app-shots .phone{--tint:var(--c)}
+.mini{display:grid;gap:var(--s3);margin-top:var(--s3)}
+@media(min-width:700px){.mini{grid-template-columns:repeat(2,1fr)}}
+.mini div{background:var(--card);border-radius:var(--r-md);padding:var(--s3);display:flex;gap:16px;align-items:center;box-shadow:var(--shadow)}
+.mini img{width:56px;height:56px;border-radius:16px;background:var(--sand);flex:none}
+.mini b{display:block;font-size:19px;letter-spacing:-.02em}
+.mini span{color:var(--ink-2);font-size:15px;line-height:1.4;display:block}
 
-/* guia */
-.guide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding:clamp(24px,5vw,56px);border:1px solid var(--border);border-radius:28px;background:linear-gradient(135deg,var(--surface-2),var(--surface))}
-.cover{perspective:1000px}
-.cover img{max-width:100%;max-height:520px;width:auto;margin-inline:auto;border-radius:10px;box-shadow:0 40px 80px -24px #000,0 0 0 1px var(--border);transform:rotateY(-12deg) rotateX(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.cover:hover img{transform:rotateY(0) rotateX(0) scale(1.02)}
-.guide h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:750;margin-bottom:16px}
-.g-sub{color:var(--muted);max-width:30em;margin-bottom:20px}
-.guide .price{display:flex;align-items:baseline;gap:14px;margin:22px 0 8px;flex-wrap:wrap}
-.price strong{font:800 3rem var(--display);letter-spacing:-.03em;line-height:1}
-.price span{color:var(--muted)}
-.perks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-bottom:28px}
-.perks li{padding:5px 13px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.86rem;font-weight:600}
-@media(max-width:820px){.guide{grid-template-columns:1fr;gap:32px}.cover img{max-height:420px}}
+/* services */
+.svcs{display:grid;gap:var(--s3)}
+@media(min-width:760px){.svcs{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.svcs{grid-template-columns:repeat(4,1fr)}}
+.svc{background:var(--card);border-radius:var(--r-md);padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-up)}}
+.svc.feat{background:var(--ink);color:#fff}
+.svc.feat p,.svc.feat .from{color:#d7d7dc}
+.svc .from{font-size:14px;font-weight:700;color:var(--ink-2);margin-top:auto}
+.svc .price{font-size:clamp(30px,3.4vw,38px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.svc p{color:var(--ink-2);font-size:16px}
+.svc .btn{min-height:46px;font-size:15px;margin-top:8px}
+.svc.feat .btn{background:#fff;color:var(--ink)}
+.svc.feat .btn:hover{background:var(--sand);color:var(--ink)}
+.svc .od-icon{--od-icon-size:30px}
+.svc-note{margin-top:var(--s3);color:var(--ink-2);font-size:16px}
 
-/* sobre */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.about h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:750;margin-bottom:20px}
-.about p{color:var(--muted);font-size:1.08rem;margin-bottom:16px}
-.about p b{color:var(--fg);font-weight:600}
-.about a.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:oklch(1 0 0 / .35);transition:text-decoration-color .2s,gap .2s}
-.about a.more:hover{text-decoration-color:var(--accent);gap:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
-.stat strong{display:block;font:800 clamp(2.2rem,6vw,3.2rem) var(--display);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:10px;font-size:.9rem;color:var(--muted)}
-.sectors{grid-column:1/-1;margin-top:4px;padding:20px 24px;border:1px solid var(--border);border-radius:var(--r);font-size:.92rem;color:var(--muted)}
-.sectors b{color:var(--fg)}
-@media(max-width:820px){.about{grid-template-columns:1fr;gap:36px}}
-@media(max-width:420px){.stats{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;gap:var(--s2);counter-reset:s;padding:0;margin:0;list-style:none}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{background:var(--card);border-radius:var(--r-md);padding:var(--s3);counter-increment:s;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-bottom:var(--s2);color:var(--sand);-webkit-text-stroke:0}
+.steps h3{font-size:22px;letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
+.steps p{color:var(--ink-2);font-size:16px}
 
-/* rodapé */
-footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--bg)}
-.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-.foot ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0}
-.foot ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--muted);transition:background .2s,color .2s}
-.foot ul a:hover{background:var(--surface-2);color:var(--fg)}
-.foot small{display:block;color:var(--muted);margin-top:6px}
+/* faq */
+.faq{max-width:860px}
+.faq details{background:var(--card);border-radius:var(--r-sm);margin-bottom:12px;box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:18px;letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-radius:var(--r-sm)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .25s var(--ease);flex:none;margin-right:4px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 24px 22px;color:var(--ink-2)}
+
+/* final */
+.final{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(32px,7vw,96px);text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-30% auto auto -10%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(63,115,173,.45),transparent)}
+.final::after{content:"";position:absolute;inset:auto -10% -40% auto;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(232,112,15,.35),transparent)}
+.final>*{position:relative;z-index:1}
+.final p{color:#d7d7dc;max-width:52ch;margin:var(--s3) auto var(--s4);font-size:20px}
+.final .btn{background:#fff;color:var(--ink)}
+.final .btn:hover{background:var(--sand);color:var(--ink);box-shadow:0 14px 32px -12px rgba(0,0,0,.6)}
+.final .alt-channel{margin:var(--s3) 0 0;font-size:15px;color:#d7d7dc}
+.final .alt-channel a{color:#fff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.final .alt-channel a:hover{text-decoration-thickness:2px}
+footer{padding-block:var(--s5);color:var(--ink-2);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)}
+footer a{color:var(--ink);font-weight:600}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .js .rv{opacity:1;transform:none}
-  .card{transform:none!important}
-  .cover img{transform:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .phone,.phone:hover,.pcard:hover,.svc:hover,.btn:hover,.opt:hover span{transform:none!important}
 }
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="#topo" data-od-id="nav-brand">guike<span>.zip</span></a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#projetos">Projetos</a></li>
-        <li id="nav-beta" hidden><a href="#beta">Beta</a></li>
-        <li><a href="#construo">Eu construo pra você</a></li>
-        <li><a href="#guia">Guia</a></li>
-        <li><a href="#quem-sou">Quem sou</a></li>
-      </ul>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">guike<span>.zip</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#solucoes">Soluções</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#apps">Apps no ar</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="lang" href="en/" hreflang="en" lang="en" title="Read this page in English" aria-label="Read this page in English">EN</a>
+    <a class="btn btn-main" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Chamar no direct</a>
   </div>
 </header>
 
-<main id="topo">
-<section class="hero" data-od-id="hero">
-  <div class="wrap hero-wrap">
-    <div class="scrim"></div>
-    <div class="hero-inner">
-      <div class="id rv">
-        <img src="assets/guilherme.jpg" width="64" height="64" alt="Foto de Guilherme Santos">
-        <span>@guike.zip · Curitiba/PR</span>
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Apps, sites e sistemas sob medida</span>
+      <h1 id="h1" class="h-xl">O seu negócio no <span class="grad">celular do seu cliente</span></h1>
+      <p class="lead">Eu, Guilherme, desenho e construo o app, o site ou o sistema que o seu negócio precisa, com automação e IA onde fizer sentido. Tudo no seu nome, do código à conta da loja.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main btn-lg" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">
+          <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          Chamar no direct do Instagram
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#diagnostico">Descobrir o que eu preciso</a>
       </div>
-      <h1 class="rv" style="--d:.08s" data-od-id="hero-title">Guilherme Santos</h1>
-      <p class="lead rv" style="--d:.16s">Eu desenho, programo e publico apps e sites — do primeiro rascunho à loja. Engenheiro de software há <b>+7 anos</b>, com cinco produtos próprios no ar ou a caminho.</p>
-      <div class="cta-row rv" style="--d:.24s">
-        <a class="btn btn-primary" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener" data-od-id="hero-cta">Falar comigo no Instagram <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="https://www.amazon.com.br/hz/wishlist/ls/3T6ASBAAQPKAR?ref_=wl_share" target="_blank" rel="noopener nofollow" data-od-id="hero-wishlist">Lista de desejos na Amazon <span class="ar" aria-hidden="true">→</span></a>
-      </div>
+      <p class="hero-note"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Proposta por escrito antes de qualquer pagamento.</p>
+    </div>
+    <div class="phones" aria-label="Prints reais dos apps IAURA, Blindado e Movase">
+      <div class="phone p1 rv"><div class="screen"><span class="fallback">IAURA</span><img src="assets/apps/iaura-1.jpg" width="390" height="844" alt="Tela do app IAURA com a busca de psicólogos" onerror="this.remove()"></div></div>
+      <div class="phone p2 rv"><div class="screen"><span class="fallback">Blindado</span><img src="assets/apps/blindado-1.jpg" width="390" height="844" alt="Tela inicial do app Blindado com o DNS criptografado ativo" onerror="this.remove()"></div></div>
+      <div class="phone p3 rv"><div class="screen"><span class="fallback">Movase</span><img src="assets/apps/movase-1.jpg" width="390" height="844" alt="Tela do app Movase com parceiros de treino no mapa" onerror="this.remove()"></div></div>
     </div>
   </div>
 </section>
 
-<section id="projetos" class="solid" data-od-id="projects">
+<!-- PROOF -->
+<div class="strip">
+  <div class="wrap">
+    <span class="strip-label">Já no ar, feitos por mim</span>
+    <div>
+      <div class="chips">
+        <span class="chip" style="--c:var(--iaura)"><i></i>IAURA</span>
+        <span class="chip" style="--c:var(--movase)"><i></i>Movase</span>
+        <span class="chip" style="--c:var(--blindado)"><i></i>Blindado</span>
+        <span class="chip" style="--c:#c98a92"><i></i>LashFlow</span>
+        <span class="chip" style="--c:#0e6b56"><i></i>Estacione Fácil</span>
+      </div>
+      <div class="guar">
+        <div><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Tudo no seu nome: código, domínio e contas das lojas</div>
+        <div><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg>Pagamento por etapas, conforme a entrega</div>
+        <div><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Proposta por escrito, sem letra miúda</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -> SOLUTION -->
+<section id="solucoes" aria-labelledby="h-sol">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Projetos</p>
-      <h2>Meus projetos — status de andamento</h2>
-      <p>Cinco produtos meus, cada um no seu momento: do que já está nas lojas ao que ainda está sendo preparado. Os status abaixo valem para 03/12/2026.</p>
+      <span class="eyebrow">Do problema à solução</span>
+      <h2 id="h-sol" class="h-lg">O que trava o seu negócio hoje, resolvido no celular.</h2>
     </div>
-
-    <ul class="cards">
-      <li class="feat rv">
-        <article class="card" style="--brand:#6b9bd1" data-od-id="project-iaura">
-          <div>
-            <div class="c-head">
-              <img class="icon" src="assets/apps/iaura-icon.png" width="60" height="60" alt="Ícone do app IAURA" loading="lazy">
-              <div><h3>IAURA</h3><p class="plat">iOS · Android · Web</p></div>
-            </div>
-            <div style="height:18px"></div>
-            <p class="desc" style="margin-bottom:16px">Ajuda quem procura terapia a achar psicólogos por tema e cidade, com o CRP declarado à vista. <b>Meu projeto principal</b>, com pagamento dos profissionais por Pix, cartão, Apple Pay e Google Pay. Agora também com o <b>IAURA Agora</b>: você faz um pedido de atendimento, recebe o contato do psicólogo que escolheu e combina a sessão direto com ele, pagando pelo app com a Stripe se quiser.</p>
-            <div class="badges" style="margin-bottom:20px"><span class="badge b-ok live">Em produção</span></div>
-            <ol class="tl" style="margin-bottom:20px">
-              <li class="done"><b>Android</b> <code>7.22.0</code> em produção</li>
-              <li class="done"><b>iOS</b> <code>6.14.0</code> publicado</li>
-              <li class="done">Novo: painel do psicólogo com <b>créditos e métricas</b>, Mural de pedidos e renovação do plano no app</li>
-            </ol>
-            <div class="stack" style="margin-bottom:20px"><span class="chip">Kotlin</span><span class="chip">SwiftUI</span><span class="chip">Go</span><span class="chip">Next.js</span></div>
-            <div class="links">
-              <a href="https://apps.apple.com/br/app/iaura/id6749513100" target="_blank" rel="noopener">App Store</a>
-              <a href="https://play.google.com/store/apps/details?id=com.iaura.app" target="_blank" rel="noopener">Google Play</a>
-              <a href="https://www.iaura.com.br" target="_blank" rel="noopener">iaura.com.br</a>
-            </div>
-          </div>
-          <div class="col-r">
-            <div class="shots">
-              <img src="assets/apps/iaura-1.jpg?v=20261023" alt="Atendimento Agora no app IAURA" loading="lazy" onerror="this.remove()">
-              <img src="assets/apps/iaura-2.jpg?v=20261017" alt="Segunda tela do app IAURA" loading="lazy" onerror="this.remove()">
-              <img src="assets/apps/iaura-3.jpg?v=20261017" alt="Terceira tela do app IAURA" loading="lazy" onerror="this.remove()">
-            </div>
-          </div>
-        </article>
-      </li>
-
-      <li class="rv" style="--d:.05s">
-        <article class="card" style="--brand:#f58220" data-od-id="project-movase">
-          <div class="c-head">
-            <img class="icon" src="assets/apps/movase-icon.png" width="60" height="60" alt="Ícone do app Movase" loading="lazy">
-            <div><h3>Movase</h3><p class="plat">iOS · Android · Web</p></div>
-          </div>
-          <p class="desc">Ache academias e parceiros de treino perto de você: mapa, check-in do treino do dia e conversa dentro do app. Grave a atividade por GPS e compartilhe o cartão do treino. Novo: academias se cadastram pelo app e o perfil mostra onde você treina.</p>
-          <div class="badges"><span class="badge b-ok live">Em produção</span><span class="badge b-info">Em manutenção</span></div>
-          <ol class="tl">
-            <li class="done"><b>iOS</b> <code>2.1.19</code> publicado</li>
-            <li class="done"><b>Android</b> <code>2.2.53</code> publicado, com login por e-mail e cadastro de academia</li>
-            <li class="done">Diretório de academias no ar no site</li>
-          </ol>
-          <div class="stack"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Stripe</span></div>
-          <div class="shots">
-            <img src="assets/apps/movase-1.jpg?v=20261017" alt="Tela do app Movase" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/movase-2.jpg?v=20261017" alt="Segunda tela do app Movase" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/movase-3.jpg?v=20261017" alt="Terceira tela do app Movase" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="links">
-            <a href="https://apps.apple.com/br/app/movase/id6799579336" target="_blank" rel="noopener">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=fit.movase.app" target="_blank" rel="noopener">Google Play</a>
-            <a href="https://movase.fit" target="_blank" rel="noopener">movase.fit</a>
-          </div>
-        </article>
-      </li>
-
-      <li class="rv" style="--d:.1s">
-        <article class="card" style="--brand:#4ade80" data-od-id="project-blindado">
-          <div class="c-head">
-            <img class="icon" src="assets/apps/blindado-icon.png" width="60" height="60" alt="Ícone do app Blindado" loading="lazy">
-            <div><h3>Blindado</h3><p class="plat">iOS · macOS · Android</p></div>
-          </div>
-          <p class="desc">Protege o iPhone inteiro com DNS criptografado e bloqueia no Safari o que você não quer ver. <b>Pagamento único, sem coleta de dados.</b></p>
-          <div class="badges"><span class="badge b-ok live">Na App Store</span><span class="badge b-warn">Android em teste</span></div>
-          <ol class="tl">
-            <li class="done"><b>Mac</b> <code>2.0.2</code> na Mac App Store</li>
-            <li class="done"><b>iPhone</b> <code>2.0.2</code> aprovado pela Apple e na App Store</li>
-            <li class="now"><b>Android</b> em teste fechado <code>2.0.9</code>, lista de testadores em análise na Google</li>
-          </ol>
-          <div class="stack"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Kotlin</span></div>
-          <div class="shots">
-            <img src="assets/apps/blindado-1.jpg?v=20261017" alt="Tela do app Blindado" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/blindado-2.jpg?v=20261017" alt="Segunda tela do app Blindado" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/blindado-3.jpg?v=20261017" alt="Terceira tela do app Blindado" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="links">
-            <a href="https://apps.apple.com/br/app/blindado-aparelho-protegido/id6814943917" target="_blank" rel="noopener">App Store</a>
-            <a href="#beta" data-beta-app="blindado" hidden>Beta Android</a>
-            <a href="https://guike-zip.github.io/blindado/" target="_blank" rel="noopener">Site</a>
-          </div>
-        </article>
-      </li>
-
-      <li class="rv" style="--d:.05s">
-        <article class="card" style="--brand:#E5A9B4" data-od-id="project-lashflow">
-          <div class="c-head">
-            <img class="icon" src="assets/apps/lashflow-icon.png" width="60" height="60" alt="Ícone do app LashFlow" loading="lazy">
-            <div><h3>LashFlow</h3><p class="plat">iPhone · Android</p></div>
-          </div>
-          <p class="desc">Agenda, anamnese digital com assinatura da cliente e histórico de atendimentos, tudo no celular da lash designer. Já na App Store, versão 1.3.0.</p>
-          <div class="badges"><span class="badge b-ok live">Na App Store</span><span class="badge b-warn">Android em teste</span></div>
-          <ol class="tl">
-            <li class="done">Site novo no ar</li>
-            <li class="done"><b>iPhone</b> <code>1.3.0</code> aprovado pela Apple e na App Store</li>
-            <li class="now"><b>Android</b> em teste fechado na Google Play</li>
-            <li>Planos via Stripe (conta própria criada), em preparação</li>
-          </ol>
-          <div class="shots">
-            <img src="assets/apps/lashflow-1.webp?v=20261017" alt="Tela do app LashFlow" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/lashflow-2.jpg?v=20261023" alt="Marca Pago no estúdio no app LashFlow" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/lashflow-3.webp?v=20261017" alt="Terceira tela do app LashFlow" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="links">
-            <a href="https://apps.apple.com/br/app/lashflow-agenda-do-est%C3%BAdio/id6820820431" target="_blank" rel="noopener">App Store</a>
-            <a href="#beta" data-beta-app="lashflow" hidden>Beta Android</a>
-            <a href="https://lashflow.com.br" target="_blank" rel="noopener">lashflow.com.br</a>
-          </div>
-        </article>
-      </li>
-
-      <li class="rv" style="--d:.1s">
-        <article class="card" style="--brand:#2fae8f" data-od-id="project-estacione-facil">
-          <div class="c-head">
-            <img class="icon" src="assets/apps/estacione-icon.png" width="60" height="60" alt="Ícone do app Estacione Fácil" loading="lazy">
-            <div><h3>Estacione Fácil</h3><p class="plat">iOS · Android</p></div>
-          </div>
-          <p class="desc">Reserve uma vaga de garagem por hora, por dia ou por 30 dias e pague no app com Pix ou cartão: o preço que aparece é o que você paga. Tem uma vaga parada? Anuncie e receba o repasse.</p>
-          <div class="badges"><span class="badge b-ok live">Na App Store</span><span class="badge b-warn">Android em teste</span></div>
-          <ol class="tl">
-            <li class="done">Novo modelo de taxa (06/11): quem anuncia recebe o repasse já com os 15% retidos, sem custo fixo</li>
-            <li class="done"><b>iOS</b> <code>1.0.1</code> na App Store</li>
-            <li class="now"><b>Android</b> em teste fechado; produção na Google Play prevista para novembro</li>
-          </ol>
-          <div class="stack"><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">Firebase</span><span class="chip">Stripe</span></div>
-          <div class="shots">
-            <img src="assets/apps/estacione-1.jpg?v=20261017" alt="Mapa de vagas do Estacione Fácil" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/estacione-2.jpg?v=20261017" alt="Tela de uma vaga no Estacione Fácil" loading="lazy" onerror="this.remove()">
-            <img src="assets/apps/estacione-3.jpg?v=20261017" alt="Reserva confirmada com QR de acesso" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="links">
-            <a href="https://apps.apple.com/br/app/estacione-f%C3%A1cil-vagas/id6823884706" target="_blank" rel="noopener">App Store</a>
-            <a href="#beta" data-beta-app="estacione" hidden>Beta Android</a>
-            <a href="https://guike-zip.github.io/estacionefacil/" target="_blank" rel="noopener">Site</a>
-          </div>
-
-        </article>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="beta" class="solid" data-od-id="beta" hidden>
-  <div class="wrap beta-wrap">
-    <div class="beta-intro rv">
-      <p class="eyebrow">Beta</p>
-      <h2 style="font-size:clamp(2rem,5.5vw,3.4rem);font-weight:750;margin-bottom:14px">Teste um app antes de todo mundo</h2>
-      <p>Escolha o projeto que quer testar (pode marcar mais de um), diga o aparelho e o e-mail. O convite chega para você, sem conversa e sem cadastro no app.</p>
-      <p class="priv"><b>Seus dados:</b> guardo só app, aparelho, e-mail e data, só para mandar o convite. Apago <span id="bf-days">90</span> dias depois do fim do beta daquele app. Para pedir exclusão, escreva para <a id="bf-mail" href="mailto:guilherme.avieiras@gmail.com" style="color:var(--accent)">guilherme.avieiras@gmail.com</a>.</p>
-    </div>
-    <div class="beta-card rv" style="--d:.08s">
-      <form id="bf" novalidate>
-        <fieldset class="bf-field" aria-describedby="bf-apps-err">
-          <legend>Qual projeto você quer testar?</legend>
-          <div class="bf-apps" id="bf-apps"></div>
-          <button class="bf-all" type="button" id="bf-all">Marcar todos</button>
-          <p class="bf-err" id="bf-apps-err" hidden></p>
-        </fieldset>
-        <fieldset class="bf-field" aria-describedby="bf-plat-err">
-          <legend>Seu aparelho</legend>
-          <div class="bf-row">
-            <label class="bf-choice"><input type="radio" name="plat" value="iphone"> iPhone</label>
-            <label class="bf-choice"><input type="radio" name="plat" value="android"> Android</label>
-          </div>
-          <p class="bf-err" id="bf-plat-err" hidden></p>
-        </fieldset>
-        <div class="bf-field">
-          <label for="bf-email" id="bf-email-l">Seu e-mail</label>
-          <input class="bf-input" id="bf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="bf-email-h bf-email-err">
-          <p class="bf-hint" id="bf-email-h">No Android, use o e-mail da conta Google que você usa na Google Play.</p>
-          <p class="bf-err" id="bf-email-err" hidden></p>
-        </div>
-        <div class="bf-trap" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
-        <div class="bf-consent">
-          <input id="bf-consent" type="checkbox" required aria-describedby="bf-consent-err">
-          <label for="bf-consent">Concordo em receber o convite do beta neste e-mail e que ele fique guardado como descrito em "Seus dados".</label>
-        </div>
-        <p class="bf-err" id="bf-consent-err" hidden style="margin:-14px 0 18px"></p>
-        <button class="btn btn-primary" type="submit" id="bf-submit">Quero entrar no beta <span class="ar" aria-hidden="true">→</span></button>
-      </form>
-      <div class="bf-status" id="bf-status" role="status" tabindex="-1"></div>
-      <p class="bf-direct">Se o envio não funcionar, <a id="bf-view" href="#">preencha direto no Google Forms</a>.</p>
+    <div class="pcards">
+      <article class="pcard rv" style="--c:var(--iaura);--cd:var(--iaura-deep)">
+        <div class="ico"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <p class="prob"><b>Responder as mesmas perguntas o dia todo</b></p>
+        <h3 class="h-md">Atendimento com IA</h3>
+        <p class="sol">Um assistente treinado com as regras do seu negócio responde dúvidas, qualifica o contato e passa para você só o que importa.</p>
+      </article>
+      <article class="pcard rv" style="--c:var(--movase);--cd:var(--movase-deep)">
+        <div class="ico"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg></div>
+        <p class="prob"><b>Agenda no caderno e cobrança no WhatsApp</b></p>
+        <h3 class="h-md">Agendamento e pagamento no app</h3>
+        <p class="sol">O cliente escolhe o horário, paga e recebe o lembrete. Você enxerga a agenda e o dinheiro em um só lugar.</p>
+      </article>
+      <article class="pcard rv" style="--c:var(--blindado);--cd:var(--blindado-deep)">
+        <div class="ico"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM2 20h20M9 16v4M15 16v4"/><path d="m8 11 2-2 2 2 3-3"/></svg></div>
+        <p class="prob"><b>Planilhas soltas e processos manuais</b></p>
+        <h3 class="h-md">Sistema sob medida</h3>
+        <p class="sol">Painel feito para a sua operação: cadastro, status, relatórios e permissões, sem pagar por recurso que você não usa.</p>
+      </article>
+      <article class="pcard rv" style="--c:#4a4a52;--cd:#111114">
+        <div class="ico"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></div>
+        <p class="prob"><b>Ninguém acha você quando pesquisa</b></p>
+        <h3 class="h-md">Site que aparece no Google</h3>
+        <p class="sol">Site rápido, claro e bem estruturado para o Google entender o que você faz e o cliente chamar com um toque.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="construo" data-od-id="services">
+<!-- DIAGNOSTIC -->
+<section id="diagnostico" aria-labelledby="h-diag" style="padding-top:0">
+  <div class="wrap">
+    <div class="diag">
+      <div class="rv">
+        <span class="eyebrow">Diagnóstico de 3 perguntas</span>
+        <h2 id="h-diag" class="h-lg" style="margin-bottom:16px">Qual é o seu próximo passo?</h2>
+        <p class="lead">Responda e veja o que faz mais sentido para o seu caso. No fim, copie o resumo e cole no direct para eu já chegar entendendo o seu cenário.</p>
+      </div>
+      <div class="rv">
+        <form id="diagForm" novalidate>
+          <fieldset>
+            <legend>1. O que você quer resolver primeiro?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q1" value="app"><span>Ter um app do meu negócio nas lojas</span></label>
+              <label class="opt"><input type="radio" name="q1" value="landing"><span>Atrair clientes novos pela internet</span></label>
+              <label class="opt"><input type="radio" name="q1" value="sistema"><span>Organizar a operação por dentro</span></label>
+              <label class="opt"><input type="radio" name="q1" value="site"><span>Ser encontrado no Google</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Como está o seu negócio hoje?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q2" value="nada"><span>Ainda sem presença online</span></label>
+              <label class="opt"><input type="radio" name="q2" value="evoluir"><span>Tenho site ou redes, quero evoluir</span></label>
+              <label class="opt"><input type="radio" name="q2" value="manual"><span>Tudo em planilha e WhatsApp</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. O que o seu cliente mais precisa fazer?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q3" value="agendar"><span>Agendar e pagar</span></label>
+              <label class="opt"><input type="radio" name="q3" value="orcar"><span>Conhecer e pedir orçamento</span></label>
+              <label class="opt"><input type="radio" name="q3" value="resposta"><span>Tirar dúvidas com rapidez</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="result" id="result" aria-live="polite">
+          <p class="empty" id="resEmpty">Responda as 3 perguntas e a recomendação aparece aqui.</p>
+          <div id="resBody" hidden>
+            <span class="tag" id="resTag"></span>
+            <h3 class="h-md" id="resName"></h3>
+            <p class="price" id="resPrice"></p>
+            <p class="why" id="resWhy"></p>
+            <div class="acts">
+              <button type="button" class="btn btn-main" id="copyBtn">
+                <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiar resumo
+              </button>
+              <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Abrir o direct</a>
+            </div>
+            <p class="status" id="copyStatus" role="status"></p>
+            <textarea id="copyText" readonly aria-label="Resumo para colar no direct" hidden></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps" aria-labelledby="h-apps" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Trabalhe comigo</p>
-      <h2>Eu construo pra você</h2>
-      <p>Uma pessoa só conduz o seu projeto de ponta a ponta: do primeiro rascunho ao app na loja, com você vendo o resultado no celular desde cedo.</p>
+      <span class="eyebrow">Prova de verdade</span>
+      <h2 id="h-apps" class="h-lg">Três apps que eu construí e que estão nas lojas.</h2>
     </div>
-    <ul class="offer">
-      <li class="rv"><span class="n">01</span><h3>App iOS e Android</h3><p>Do zero às lojas.</p></li>
-      <li class="rv" style="--d:.06s"><span class="n">02</span><h3>Site ou PWA</h3><p>Para apresentar, vender ou operar o seu negócio.</p></li>
-      <li class="rv" style="--d:.12s"><span class="n">03</span><h3>Conversa inicial de 30 min</h3><p>Sem custo, para entender o que você precisa.</p></li>
-      <li class="rv" style="--d:.18s"><span class="n">04</span><h3>Proposta fechada</h3><p>Escopo, prazo e preço definidos antes de começar.</p></li>
-      <li class="rv" style="--d:.24s"><span class="n">05</span><h3>Publicação e suporte</h3><p>Publicação nas lojas e suporte pós-lançamento.</p></li>
-    </ul>
-    <div class="cta-row rv">
-      <a class="btn btn-primary" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener" data-od-id="services-cta-instagram">Instagram DM <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="mailto:guilherme.avieiras@gmail.com" data-od-id="services-cta-email">guilherme.avieiras@gmail.com</a>
-    </div>
-  </div>
-</section>
 
-<section id="guia" class="solid" data-od-id="guide">
-  <div class="wrap">
-    <div class="guide rv">
-      <div class="cover"><img src="assets/guia-do-zero-ao-app-publicado.png" alt="Capa do guia em PDF Do Zero ao App Publicado" loading="lazy"></div>
+    <article class="app rv" style="--c:var(--iaura);--cd:var(--iaura-deep)">
       <div>
-        <p class="eyebrow">Guia em PDF</p>
-        <h2>Do Zero ao App Publicado</h2>
-        <p class="g-sub">Prefere fazer você mesmo? O passo a passo para criar seu site ou app com IA e publicar nas lojas.</p>
-        <div class="price"><strong>R$ 27</strong><span>entrega imediata</span></div>
-        <ul class="perks"><li>Entrega imediata</li><li>Garantia de 7 dias</li></ul>
-        <a class="btn btn-primary" href="https://pay.hotmart.com/S107766721V" target="_blank" rel="noopener" data-od-id="guide-cta">Quero o guia <span class="ar" aria-hidden="true">→</span></a>
+        <span class="app-tag"><img src="assets/apps/iaura-icon.png" width="44" height="44" alt="" onerror="this.remove()">IAURA · diretório de psicólogos</span>
+        <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Psicólogos com CRP, a um toque.</h3>
+        <p>Quem busca atendimento encontra profissionais com CRP declarado. O psicólogo ganha um perfil próprio e recebe pedidos pelo app, sem depender de rede social.</p>
+        <div class="links">
+          <a class="btn btn-app" href="https://apps.apple.com/br/app/iaura/id6749513100" target="_blank" rel="noopener">Ver na App Store</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.iaura.app" target="_blank" rel="noopener">Google Play</a>
+        </div>
       </div>
+      <div class="app-shots" aria-label="Prints do app IAURA">
+        <div class="phone"><div class="screen"><img src="assets/apps/iaura-1.jpg" width="390" height="844" alt="IAURA: busca de psicólogos" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/iaura-2.jpg" width="390" height="844" alt="IAURA: perfil de um psicólogo" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/iaura-3.jpg" width="390" height="844" alt="IAURA: pedido de atendimento" loading="lazy" onerror="this.remove()"></div></div>
+      </div>
+    </article>
+
+    <article class="app flip rv" style="--c:var(--movase);--cd:var(--movase-deep)">
+      <div>
+        <span class="app-tag"><img src="assets/apps/movase-icon.png" width="44" height="44" alt="" onerror="this.remove()">Movase · parceiro de treino</span>
+        <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Treinar acompanhado, por geolocalização.</h3>
+        <p>Um app social que conecta pessoas para treinar juntas, perto de onde estão. As academias ganham destaque no mapa, e o modelo de receita nasce junto com o produto.</p>
+        <div class="links">
+          <a class="btn btn-app" href="https://apps.apple.com/br/app/movase/id6799579336" target="_blank" rel="noopener">Ver na App Store</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=fit.movase.app" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </div>
+      <div class="app-shots" aria-label="Prints do app Movase">
+        <div class="phone"><div class="screen"><img src="assets/apps/movase-1.jpg" width="390" height="844" alt="Movase: mapa de parceiros" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/movase-2.jpg" width="390" height="844" alt="Movase: perfil de um parceiro de treino" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/movase-3.jpg" width="390" height="844" alt="Movase: academias em destaque" loading="lazy" onerror="this.remove()"></div></div>
+      </div>
+    </article>
+
+    <article class="app rv" style="--c:var(--blindado);--cd:var(--blindado-deep)">
+      <div>
+        <span class="app-tag"><img src="assets/apps/blindado-icon.png" width="44" height="44" alt="" onerror="this.remove()">Blindado · DNS criptografado</span>
+        <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Privacidade que qualquer pessoa liga com um toque.</h3>
+        <p>App de privacidade que ativa DNS criptografado no aparelho todo e traz um bloqueador para o Safari. Pensado para quem não é técnico, com cada estado explicado na tela.</p>
+        <div class="links">
+          <a class="btn btn-app" href="https://apps.apple.com/br/app/blindado/id6814943917?mt=12" target="_blank" rel="noopener">Ver na Mac App Store</a>
+          <a class="btn btn-ghost" href="https://guike-zip.github.io/blindado/" target="_blank" rel="noopener">Conhecer o site</a>
+        </div>
+      </div>
+      <div class="app-shots" aria-label="Prints do app Blindado">
+        <div class="phone"><div class="screen"><img src="assets/apps/blindado-1.jpg" width="390" height="844" alt="Blindado: tela inicial" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/blindado-2.jpg" width="390" height="844" alt="Blindado: bloqueador do Safari" loading="lazy" onerror="this.remove()"></div></div>
+        <div class="phone"><div class="screen"><img src="assets/apps/blindado-3.jpg" width="390" height="844" alt="Blindado: teste de proteção" loading="lazy" onerror="this.remove()"></div></div>
+      </div>
+    </article>
+
+    <div class="mini">
+      <div class="rv"><img src="assets/apps/lashflow-icon.png" width="56" height="56" alt="" onerror="this.remove()"><p style="margin:0"><b>LashFlow</b><span>Gestão para lash designers: anamnese digital, agenda e histórico da cliente.</span></p></div>
+      <div class="rv"><span class="od-icon" style="display:none"></span><p style="margin:0"><b>Estacione Fácil</b><span>Marketplace de vagas de estacionamento por hora, dia ou mês, com motorista e proprietário na mesma conta.</span></p></div>
     </div>
   </div>
 </section>
 
-<section id="quem-sou" data-od-id="about">
-  <div class="wrap about">
-    <div class="rv">
-      <p class="eyebrow">Quem sou</p>
-      <h2>Produto digital, do código à loja</h2>
-      <p><b>+7 anos</b> em produtos digitais. Fui a referência técnica de um super app com <b>1,8 milhão de usuários ativos por mês</b>.</p>
-      <p>Já entreguei apps em 6 setores, com <b>Flutter, Swift, Kotlin e IA</b> no dia a dia.</p>
-      <a class="more" href="curriculo/">trajetória completa <span aria-hidden="true">→</span></a>
+<!-- SERVICES -->
+<section id="servicos" aria-labelledby="h-svc" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Serviços e valores</span>
+      <h2 id="h-svc" class="h-lg">Quatro caminhos, com preço à vista.</h2>
+      <p class="lead">Os valores abaixo são o ponto de partida. A proposta final vem por escrito, depois de entender o seu escopo.</p>
     </div>
-    <div class="stats">
-      <div class="stat rv"><strong data-count="7" data-prefix="+">+7</strong><span>anos em produtos digitais</span></div>
-      <div class="stat rv" style="--d:.06s"><strong data-count="1.8" data-dec="1" data-suffix=" mi">1,8 mi</strong><span>usuários ativos por mês no super app</span></div>
-      <div class="stat rv" style="--d:.12s"><strong data-count="6">6</strong><span>setores atendidos</span></div>
-      <div class="stat rv" style="--d:.18s"><strong data-count="5">5</strong><span>projetos em andamento</span></div>
-      <p class="sectors rv" style="--d:.24s"><b>Setores:</b> seguros, energia, educação, saúde, e-commerce e recrutamento.</p>
+    <div class="svcs">
+      <article class="svc feat rv">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+        <h3 class="h-md">App</h3>
+        <p>iPhone e Android, publicado nas lojas, no nome do seu negócio.</p>
+        <span class="from">a partir de</span>
+        <span class="price od-nowrap">R$ 28.000</span>
+        <a class="btn" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero um app</a>
+      </article>
+      <article class="svc rv">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg>
+        <h3 class="h-md">Landing page</h3>
+        <p>Uma página objetiva, feita para transformar visita em contato.</p>
+        <span class="from">a partir de</span>
+        <span class="price od-nowrap">R$ 1.900</span>
+        <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero uma landing</a>
+      </article>
+      <article class="svc rv">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM2 20h20M9 16v4M15 16v4"/></svg>
+        <h3 class="h-md">Sistema</h3>
+        <p>Painel sob medida para a sua operação, com acessos e relatórios.</p>
+        <span class="from">a partir de</span>
+        <span class="price od-nowrap">R$ 18.000</span>
+        <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero um sistema</a>
+      </article>
+      <article class="svc rv">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h3 class="h-md">Site com seu nome</h3>
+        <p>Seu endereço na internet, simples e rápido, pronto para o Google.</p>
+        <span class="from">a partir de</span>
+        <span class="price od-nowrap">R$ 790</span>
+        <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero um site</a>
+      </article>
+    </div>
+    <p class="svc-note rv">Precisa de um site institucional completo? Ele parte de <b class="od-nowrap">R$ 3.900</b>.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section aria-labelledby="h-how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Como funciona</span>
+      <h2 id="h-how" class="h-lg">Do primeiro direct até a loja.</h2>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h3>Conversa</h3><p>Você me conta o negócio no direct. Eu entendo o objetivo e devolvo uma proposta por escrito.</p></li>
+      <li class="rv"><h3>Protótipo</h3><p>Antes de construir, você vê e clica nas telas. Ajustamos o que for preciso.</p></li>
+      <li class="rv"><h3>Construção</h3><p>Desenvolvimento por etapas, com pagamento conforme cada entrega.</p></li>
+      <li class="rv"><h3>Na loja</h3><p>Publicação nas lojas ou no ar, tudo no seu nome. O código e as contas são seus.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas" aria-labelledby="h-faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Dúvidas</span>
+      <h2 id="h-faq" class="h-lg">O que costumam me perguntar.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>O app e o código ficam no meu nome?</summary><p>Sim. Código, domínio e contas das lojas (Apple e Google) ficam no seu nome desde o início. Você não depende de mim para manter o que é seu.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>Por etapas, acompanhando as entregas. As etapas e os valores constam na proposta por escrito, antes de começar.</p></details>
+      <details><summary>Preciso saber de tecnologia?</summary><p>Não. Você me conta como o negócio funciona e eu traduzo isso em telas e fluxos. Você valida o protótipo antes da construção.</p></details>
+      <details><summary>Faz para iPhone e Android?</summary><p>Faço os dois. Os apps que eu publiquei estão na App Store e na Google Play.</p></details>
+      <details><summary>A IA entra em tudo?</summary><p>Só onde ajuda de verdade, como atendimento, triagem e automações repetitivas. Se não fizer sentido para o seu caso, eu digo.</p></details>
+      <details><summary>Como começo?</summary><p>Pelo direct do Instagram. Se preferir, use o diagnóstico acima e cole o resumo na conversa.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2 class="h-lg">Vamos colocar o seu negócio no celular do seu cliente?</h2>
+      <p>Me chame no direct, conte em duas linhas o que você faz e eu respondo com os próximos passos.</p>
+      <a class="btn btn-lg" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+        Chamar no direct do Instagram
+      </a>
+      <p class="alt-channel">Prefere outro canal? <a href="https://www.linkedin.com/in/guilherme-av-santos/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:guilherme.avieiras@gmail.com?subject=Or%C3%A7amento%20de%20app%20ou%20site">guilherme.avieiras@gmail.com</a></p>
     </div>
   </div>
 </section>
 </main>
 
-<footer data-od-id="footer">
-  <div class="wrap foot">
-    <div><a class="brand" href="#topo">guike<span>.zip</span></a><small>Guilherme Santos · Curitiba/PR</small></div>
-    <nav aria-label="Contato">
-      <ul>
-        <li><a href="https://instagram.com/guike.zip" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:guilherme.avieiras@gmail.com">E-mail</a></li>
-        <li><a href="https://www.linkedin.com/in/guilherme-av-santos/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/guike-zip" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </nav>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Guilherme Santos · <a href="https://instagram.com/guike.zip" target="_blank" rel="noopener">@guike.zip</a> · <a href="https://www.linkedin.com/in/guilherme-av-santos/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:guilherme.avieiras@gmail.com?subject=Or%C3%A7amento%20de%20app%20ou%20site">E-mail</a></span>
+    <span><a href="apps/">Apps e beta</a> · <a href="#top">Voltar ao topo</a></span>
   </div>
 </footer>
 
 <script>
-(function () {
-  var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  document.documentElement.classList.add('js');
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
+
+  /* header border on scroll */
+  var top=document.getElementById('top');
+  function onScroll(){ top.classList.toggle('scrolled', window.scrollY>8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
   /* reveal */
-  var rv = [].slice.call(document.querySelectorAll('.rv'));
-  if (!('IntersectionObserver' in window) || reduce) {
-    rv.forEach(function (e) { e.classList.add('in'); });
+  var els=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');});
   } else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    rv.forEach(function (e) { io.observe(e); });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e,i){ e.style.transitionDelay=((i%3)*60)+'ms'; io.observe(e); });
   }
 
-  /* contadores */
-  var fmt = function (el, v) {
-    var d = +el.dataset.dec || 0;
-    el.textContent = (el.dataset.prefix || '') + v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suffix || '');
+  /* diagnostic */
+  var SERVICES={
+    app:{name:'App para iPhone e Android',price:'a partir de R$ 28.000',tag:'App'},
+    landing:{name:'Landing page',price:'a partir de R$ 1.900',tag:'Landing page'},
+    sistema:{name:'Sistema sob medida',price:'a partir de R$ 18.000',tag:'Sistema'},
+    site:{name:'Site com seu nome',price:'a partir de R$ 790',tag:'Site'}
   };
-  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        co.unobserve(e.target);
-        var el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
-        (function step(t) {
-          var p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 3);
-          fmt(el, end * k);
-          if (p < 1) requestAnimationFrame(step); else fmt(el, end);
-        })(t0);
-      });
-    }, { threshold: .6 });
-    counters.forEach(function (c) { fmt(c, 0); co.observe(c); });
+  var Q1={app:'ter um app nas lojas',landing:'atrair clientes novos pela internet',sistema:'organizar a operação por dentro',site:'ser encontrado no Google'};
+  var Q2={nada:'ainda sem presença online',evoluir:'já tenho site ou redes e quero evoluir',manual:'hoje tudo fica em planilha e WhatsApp'};
+  var Q3={agendar:'agendar e pagar',orcar:'conhecer e pedir orçamento',resposta:'tirar dúvidas com rapidez'};
+  var form=document.getElementById('diagForm');
+  var empty=document.getElementById('resEmpty'), body=document.getElementById('resBody');
+  var current=null;
+
+  function val(n){ var c=form.querySelector('input[name="'+n+'"]:checked'); return c?c.value:null; }
+  function recommend(){
+    var a=val('q1'), b=val('q2'), c=val('q3');
+    if(!a||!b||!c){ empty.hidden=false; body.hidden=true; current=null; return; }
+    var s={app:0,landing:0,sistema:0,site:0};
+    s[a]+=3;
+    if(b==='nada'){ s.site+=1; s.landing+=1; }
+    if(b==='evoluir'){ s.app+=1; }
+    if(b==='manual'){ s.sistema+=2; }
+    if(c==='agendar'){ s.app+=2; }
+    if(c==='orcar'){ s.landing+=2; s.site+=1; }
+    if(c==='resposta'){ s.app+=1; s.sistema+=1; }
+    var best=a, max=-1;
+    Object.keys(s).forEach(function(k){ if(s[k]>max||(s[k]===max&&k===a)){ max=s[k]; best=k; } });
+    var svc=SERVICES[best];
+    var why={
+      app:'O seu cliente resolve tudo no celular: agendar, pagar e ser atendido. É o caminho para ter o seu negócio sempre à mão dele.',
+      landing:'Uma página direta, pensada para o visitante virar contato. É o jeito mais rápido de começar a atrair clientes.',
+      sistema:'Tirar a operação das planilhas e centralizar em um painel feito para o seu fluxo, com cada pessoa vendo só o que precisa.',
+      site:'Um site com o seu nome, rápido e bem estruturado, para o Google entender o que você faz e o cliente chamar com um toque.'
+    }[best];
+    var resumo=['Oi, Guilherme! Fiz o diagnóstico no seu portfólio.',
+      '• Quero: '+Q1[a],
+      '• Hoje: '+Q2[b],
+      '• Meu cliente precisa: '+Q3[c],
+      '• Recomendação: '+svc.name+' ('+svc.price+')',
+      'Podemos conversar?'].join('\n');
+    current=resumo;
+    document.getElementById('resTag').textContent='Recomendação para você';
+    document.getElementById('resName').textContent=svc.name;
+    document.getElementById('resPrice').textContent=svc.price.charAt(0).toUpperCase()+svc.price.slice(1);
+    document.getElementById('resWhy').textContent=why;
+    document.getElementById('copyStatus').textContent='';
+    var ta=document.getElementById('copyText'); ta.value=resumo; ta.hidden=true;
+    empty.hidden=true; body.hidden=false;
   }
+  form.addEventListener('change', recommend);
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
 
-  /* tilt 3D nos cartões */
-  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    [].forEach.call(document.querySelectorAll('.card'), function (c) {
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
-        c.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
-        c.style.setProperty('--mx', (x * 100) + '%');
-        c.style.setProperty('--my', (y * 100) + '%');
-      });
-      c.addEventListener('pointerleave', function () {
-        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* cena 3D: órbita de projetos */
-  function loadThree(cb) {
-    var s = document.createElement('script');
-    s.src = 'assets/vendor/three.min.js';
-    s.async = true; s.onload = cb; s.onerror = function () {};
-    document.head.appendChild(s);
-  }
-
-  function scene() {
-    var T = window.THREE, canvas = document.getElementById('gl'), renderer;
-    if (!T) return;
-    var small = Math.min(innerWidth, innerHeight) < 700;
-    try {
-      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !small, alpha: true, powerPreference: 'high-performance' });
-    } catch (e) { return; }
-    if (!renderer.getContext()) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
-
-    var sc = new T.Scene(), cam = new T.PerspectiveCamera(45, 1, .1, 100);
-    cam.position.set(0, 0, 10);
-    sc.add(new T.AmbientLight(0xffffff, .9));
-    var dl = new T.DirectionalLight(0xffffff, 1.6); dl.position.set(3, 4, 6); sc.add(dl);
-
-    var world = new T.Group(); sc.add(world);
-
-    /* núcleo */
-    var core = new T.Mesh(new T.IcosahedronGeometry(.75, 1), new T.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: .55 }));
-    world.add(core);
-    world.add(new T.Mesh(new T.SphereGeometry(.45, 24, 24), new T.MeshBasicMaterial({ color: 0x0b1020 })));
-    var gc = document.createElement('canvas'); gc.width = gc.height = 128;
-    var g = gc.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(94,234,212,.55)'); gr.addColorStop(1, 'rgba(94,234,212,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-    var glow = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-    glow.scale.setScalar(4.4); world.add(glow);
-
-    /* estrelas */
-    var N = small ? 160 : 420, pos = new Float32Array(N * 3);
-    for (var i = 0; i < N; i++) {
-      var r = 9 + Math.random() * 18, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
-      pos[i * 3] = r * Math.sin(b) * Math.cos(a); pos[i * 3 + 1] = r * Math.cos(b); pos[i * 3 + 2] = r * Math.sin(b) * Math.sin(a);
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if(!current) return;
+    var st=document.getElementById('copyStatus'), ta=document.getElementById('copyText');
+    function fallback(){
+      ta.hidden=false; ta.focus(); ta.select();
+      st.textContent='Seu navegador bloqueou a cópia. Selecionei o texto: use Ctrl+C (ou Copiar) e cole no direct.';
     }
-    var sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(pos, 3));
-    var stars = new T.Points(sg, new T.PointsMaterial({ color: 0xcbd5e1, size: .05, transparent: true, opacity: .7 }));
-    sc.add(stars);
-
-    /* projetos em órbita */
-    var projects = [
-      { c: '#6b9bd1', r: 2.5, tilt: [.35, 0, .2], sp: .28, ph: 0 },
-      { c: '#f58220', r: 3.2, tilt: [-.5, 0, -.15], sp: -.22, ph: 1.4 },
-      { c: '#4ade80', r: 3.9, tilt: [.9, 0, .3], sp: .18, ph: 2.9 },
-      { c: '#E5A9B4', r: 4.5, tilt: [-.25, 0, .5], sp: -.15, ph: 4.2 },
-      { c: '#2fae8f', r: 5.1, tilt: [.6, 0, -.4], sp: .12, ph: 5.4 }
-    ];
-    function screenTex(col) {
-      var c = document.createElement('canvas'); c.width = 96; c.height = 192;
-      var x = c.getContext('2d'), gg = x.createLinearGradient(0, 0, 0, 192);
-      gg.addColorStop(0, col); gg.addColorStop(1, '#0b1020');
-      x.fillStyle = gg; x.fillRect(0, 0, 96, 192);
-      x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(22, 26, 10, 0, 6.283); x.fill();
-      x.fillRect(38, 20, 38, 5); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(38, 30, 26, 4);
-      x.fillStyle = 'rgba(255,255,255,.22)';
-      for (var k = 0; k < 4; k++) x.fillRect(10, 56 + k * 30, 76, 22);
-      return new T.CanvasTexture(c);
-    }
-    var bodyGeo = new T.BoxGeometry(.62, 1.2, .08), scrGeo = new T.PlaneGeometry(.55, 1.12);
-    projects.forEach(function (p) {
-      var col = new T.Color(p.c), ph = new T.Group();
-      ph.add(new T.Mesh(bodyGeo, new T.MeshStandardMaterial({ color: 0x151b2b, metalness: .7, roughness: .35, emissive: col, emissiveIntensity: .12 })));
-      var s = new T.Mesh(scrGeo, new T.MeshBasicMaterial({ map: screenTex(p.c) })); s.position.z = .045; ph.add(s);
-      var s2 = new T.Mesh(scrGeo, new T.MeshBasicMaterial({ color: col })); s2.position.z = -.045; s2.rotation.y = Math.PI; ph.add(s2);
-      ph.scale.setScalar(1.15);
-      p.m = ph; p.e = new T.Euler(p.tilt[0], p.tilt[1], p.tilt[2]);
-      world.add(ph);
-      var pts = []; for (var j = 0; j <= 96; j++) { var q = j / 96 * 6.283; pts.push(new T.Vector3(Math.cos(q) * p.r, 0, Math.sin(q) * p.r).applyEuler(p.e)); }
-      world.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: col, transparent: true, opacity: .22 })));
-    });
-
-    /* estado */
-    var mx = 0, my = 0, tx = 0, ty = 0, sy = 0, t = 0, last = performance.now(), run = false, vis = true, v = new T.Vector3();
-    function layout() {
-      var w = innerWidth, h = innerHeight; small = Math.min(w, h) < 700;
-      renderer.setSize(w, h, false); cam.aspect = w / h;
-      if (w / h < .85) { world.position.set(0, 1.7, 0); world.scale.setScalar(.62); cam.position.z = 10; }
-      else { world.position.set(Math.min(3.2, w / 380), 0, 0); world.scale.setScalar(Math.min(1, w / 1200 + .35)); cam.position.z = 10; }
-      cam.updateProjectionMatrix();
-    }
-    function frame(now) {
-      var dt = Math.min((now - last) / 1000, .05); last = now;
-      if (!reduce) t += dt;
-      mx += (tx - mx) * .06; my += (ty - my) * .06;
-      var p = Math.min(sy / innerHeight, 1.3);
-      world.rotation.y = t * .06 + mx * .35 + p * 1.1;
-      world.rotation.x = my * .22 + p * .25;
-      core.rotation.y = t * .3; core.rotation.x = t * .18;
-      stars.rotation.y = t * .01 + p * .2;
-      cam.position.y = -p * 1.2;
-      projects.forEach(function (o) {
-        var a = o.ph + t * o.sp * 2;
-        v.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r).applyEuler(o.e);
-        o.m.position.copy(v);
-        o.m.rotation.set(my * .2 - world.rotation.x, Math.sin(t * .7 + o.ph) * .35 - world.rotation.y + mx * .3, Math.sin(t * .5 + o.ph) * .08);
-        o.m.position.y += Math.sin(t * 1.1 + o.ph) * .12;
-      });
-      renderer.render(sc, cam);
-    }
-    function loop(now) { if (!run) return; frame(now); requestAnimationFrame(loop); }
-    function start() { if (run || reduce) return; run = true; last = performance.now(); requestAnimationFrame(loop); }
-    function stop() { run = false; }
-    function check() {
-      var past = sy > innerHeight * 1.15;
-      root.classList.toggle('past', past);
-      var should = !past && !document.hidden;
-      if (should) start(); else stop();
-    }
-
-    layout(); frame(performance.now());
-    root.classList.add('gl');
-    if (!reduce) {
-      addEventListener('pointermove', function (e) { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-    }
-    addEventListener('scroll', function () { sy = scrollY; check(); if (reduce && !root.classList.contains('past')) frame(performance.now()); }, { passive: true });
-    document.addEventListener('visibilitychange', check);
-    var rt, lw = innerWidth, lh = innerHeight;
-    addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(function () { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { lw = innerWidth; lh = innerHeight; layout(); frame(performance.now()); } }, 150);
-    });
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); root.classList.remove('gl'); });
-    check();
-  }
-
-  /* carrega three.js depois do primeiro desenho, para não pesar no LCP */
-  var go = function () { loadThree(scene); };
-  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
-})();
-</script>
-<script>
-/* Formulário único de beta (spec 001). Config num lugar só; sem valor obrigatório, a seção não aparece. */
-(function () {
-  var REAL = {
-    betaOpen: true,
-    formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSePt0xdT0wyxOhGY2GTjMpveQ3Dgxq9c2x-7cnaR40DhWN44g/formResponse",
-    formViewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSePt0xdT0wyxOhGY2GTjMpveQ3Dgxq9c2x-7cnaR40DhWN44g/viewform",
-    entries: { email: "emailAddress", app: "entry.763509101", platform: "entry.1961710880", consent: "entry.1750147069" },
-    consentValue: "Concordo",
-    privacyEmail: "guilherme.avieiras@gmail.com",
-    retentionDays: 90
-  };
-  var TEST = {
-    betaOpen: true,
-    formResponseUrl: "https://docs.google.com/forms/d/e/TESTE/formResponse",
-    formViewUrl: "https://docs.google.com/forms/d/e/TESTE/viewform",
-    entries: { email: "emailAddress", app: "entry.1", platform: "entry.2", consent: "entry.3" },
-    consentValue: "Concordo", privacyEmail: "guilherme.avieiras@gmail.com", retentionDays: 90
-  };
-  var APPS = [
-    { id: "blindado", name: "Blindado", icon: "assets/apps/blindado-icon.png", open: true, platforms: ["android"],
-      note: "Android (iPhone, iPad e Mac já na App Store)" },
-    { id: "lashflow", name: "LashFlow", icon: "assets/apps/lashflow-icon.png", open: true, platforms: ["android"],
-      note: "Android (iPhone já na App Store)" },
-    { id: "estacione", name: "Estacione Fácil", icon: "assets/apps/estacione-icon.png", open: true, platforms: ["android"],
-      note: "Android (iPhone já na App Store)" },
-    { id: "movase", name: "Movase", icon: "assets/apps/movase-icon.png", open: false, platforms: [], note: "já está nas lojas" },
-    { id: "iaura", name: "IAURA", icon: "assets/apps/iaura-icon.png", open: false, platforms: [], note: "já está nas lojas" }
-  ];
-  var PLAT = { iphone: "iPhone", android: "Android" };
-
-  var q = new URLSearchParams(location.search);
-  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  var testMode = local && q.get("betatest") === "1";   /* nunca vale em produção */
-  var C = testMode ? TEST : REAL;
-
-  function missing(c) {
-    var m = [];
-    if (!c.formResponseUrl) m.push("formResponseUrl");
-    if (!c.formViewUrl) m.push("formViewUrl");
-    ["email", "app", "platform", "consent"].forEach(function (k) { if (!c.entries[k]) m.push("entries." + k); });
-    if (!c.consentValue) m.push("consentValue");
-    return m;
-  }
-  var miss = missing(C);
-  var active = C.betaOpen && miss.length === 0;
-  if (C.betaOpen && miss.length) console.warn("[beta] formulário desligado, falta: " + miss.join(", "));
-  window.__betaSent = [];
-  if (!active) return;   /* cartões mantêm os links diretos de hoje */
-
-  var sec = document.getElementById("beta"), form = document.getElementById("bf");
-  var box = document.getElementById("bf-apps"), status = document.getElementById("bf-status");
-  var email = document.getElementById("bf-email"), consent = document.getElementById("bf-consent");
-  var btn = document.getElementById("bf-submit"), trap = form.querySelector("[name=site]");
-  var radios = form.querySelectorAll("input[name=plat]");
-  var t0 = Date.now(), sending = false;
-
-  sec.hidden = false; document.getElementById("nav-beta").hidden = false;
-  document.getElementById("bf-days").textContent = C.retentionDays;
-  var mail = document.getElementById("bf-mail"); mail.href = "mailto:" + C.privacyEmail; mail.textContent = C.privacyEmail;
-  document.getElementById("bf-view").href = C.formViewUrl;
-
-  APPS.forEach(function (a) {
-    var l = document.createElement("label"); l.className = "bf-app";
-    var i = document.createElement("input"); i.type = "checkbox"; i.name = "app"; i.value = a.id; i.disabled = !a.open;
-    var im = document.createElement("img"); im.src = a.icon; im.alt = ""; im.width = 36; im.height = 36;
-    var d = document.createElement("span"), b = document.createElement("b"), s = document.createElement("small");
-    b.textContent = a.name; s.textContent = a.open ? a.note : "Beta fechado: " + a.note; d.append(b, s);
-    l.append(i, im, d); box.append(l); a.input = i; a.small = s;
-  });
-
-  function plat() { for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value; return null; }
-  function err(id, text) {
-    var el = document.getElementById("bf-" + id + "-err"); el.textContent = text || ""; el.hidden = !text;
-    var t = id === "email" ? [email] : id === "consent" ? [consent] : id === "plat" ? radios : [];
-    for (var i = 0; i < t.length; i++) text ? t[i].setAttribute("aria-invalid", "true") : t[i].removeAttribute("aria-invalid");
-  }
-  function sync() {   /* desliga o app que não tem beta no aparelho escolhido */
-    var p = plat();
-    APPS.forEach(function (a) {
-      if (!a.open) return;
-      var ok = !p || a.platforms.indexOf(p) > -1;
-      a.input.disabled = !ok; if (!ok) a.input.checked = false;
-      a.small.textContent = ok ? a.note : "Ainda sem beta no " + PLAT[p];
-    });
-    document.getElementById("bf-email-l").textContent = p === "android" ? "E-mail da sua conta Google (Play)" : "Seu e-mail";
-  }
-  radios.forEach(function (r) { r.addEventListener("change", function () { sync(); err("plat"); }); });
-  var all = document.getElementById("bf-all");
-  all.addEventListener("click", function () {
-    var av = APPS.filter(function (a) { return a.open && !a.input.disabled; });
-    var every = av.length && av.every(function (a) { return a.input.checked; });
-    av.forEach(function (a) { a.input.checked = !every; });
-    all.textContent = every ? "Marcar todos" : "Desmarcar todos"; err("apps");
-  });
-  box.addEventListener("change", function () { err("apps"); });
-  email.addEventListener("input", function () { err("email"); });
-  consent.addEventListener("change", function () { err("consent"); });
-
-  var ua = navigator.userAgent || "";
-  var guess = /iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/.test(ua) ? "android" : null;
-  if (guess) radios.forEach(function (r) { r.checked = r.value === guess; });
-  var pre = q.get("app");
-  APPS.forEach(function (a) { if (a.open && a.id === pre) a.input.checked = true; });
-  sync();
-
-  /* cartões: o link direto do TestFlight vira "Entrar no beta" com o app marcado */
-  document.querySelectorAll("[data-beta-app]").forEach(function (a) {
-    var id = a.getAttribute("data-beta-app"); a.hidden = false;
-    a.removeAttribute("target"); a.removeAttribute("rel"); a.textContent = "Entrar no beta"; a.href = "#beta";
-    a.addEventListener("click", function () { APPS.forEach(function (x) { if (x.open && !x.input.disabled) x.input.checked = x.id === id; }); });
-  });
-  document.querySelectorAll("[data-beta-hide]").forEach(function (e) { e.hidden = true; });
-
-  function say(cls, nodes) { status.className = "bf-status " + cls; status.textContent = ""; nodes.forEach(function (n) { status.append(n); }); }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
-
-  function post(a, p, mailv) {
-    var body = new URLSearchParams();
-    body.set(C.entries.email, mailv); body.set(C.entries.app, a.name); body.set(C.entries.platform, PLAT[p]); body.set(C.entries.consent, C.consentValue);
-    if (testMode) { window.__betaSent.push(body.toString()); return new Promise(function (r) { setTimeout(r, 300); }); }
-    return fetch(C.formResponseUrl, { method: "POST", mode: "no-cors", body: body });
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); if (sending) return;
-    ["apps", "plat", "email", "consent"].forEach(function (k) { err(k); });
-    var picked = APPS.filter(function (a) { return a.open && a.input.checked; }), p = plat(), m = email.value.trim();
-    var bad = null;
-    if (!picked.length) bad = ["apps", "Marque pelo menos um projeto.", box.querySelector("input:not(:disabled)")];
-    else if (!p) bad = ["plat", "Escolha iPhone ou Android.", radios[0]];
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) bad = ["email", "Digite um e-mail válido, como nome@exemplo.com.", email];
-    else if (!consent.checked) bad = ["consent", "Marque a caixa para eu poder mandar o convite.", consent];
-    if (bad) { err(bad[0], bad[1]); if (bad[2]) bad[2].focus(); return; }
-    if (trap.value || Date.now() - t0 < 2500) { say("bf-info", [el("p", "Confira os dados e envie de novo.")]); return; }   /* robô: sem aviso detalhado */
-    sending = true; btn.disabled = true; say("bf-info", [el("p", "Enviando…")]);
-    Promise.all(picked.map(function (a) { return post(a, p, m); })).then(function () {
-      var h = el("div", "", "bf-ok"); h.append(el("h3", "Pedido enviado"));
-      h.append(el("p", "Guardei " + m + " para o convite."));
-      var ul = el("ul");
-      picked.forEach(function (a) {
-        var li = el("li"); li.append(el("b", a.name));
-        if (p === "iphone" && a.testflight) {
-          li.append(el("span", "Instale o TestFlight na App Store e abra o convite."));
-          var l = el("a", "Abrir o beta do " + a.name, "btn btn-primary"); l.href = a.testflight; l.target = "_blank"; l.rel = "noopener"; li.append(l);
-        } else {
-          li.append(el("span", "O convite chega por e-mail em alguns dias. Não precisa fazer mais nada."));
-        }
-        ul.append(li);
-      });
-      h.append(ul); form.hidden = true; say("", [h]); status.focus();
-    }).catch(function () {
-      sending = false; btn.disabled = false; say("bf-fail", [el("p", "Não consegui enviar agora. Tente de novo ou use o link do Google Forms abaixo.")]);
-    });
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(current).then(function(){
+        st.textContent='Resumo copiado. Agora é só colar no direct.';
+      }).catch(fallback);
+    } else { fallback(); }
   });
 })();
 </script>
