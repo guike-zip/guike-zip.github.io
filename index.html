@@ -385,10 +385,10 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
             <div><h3>Blindado</h3><p class="plat">iOS · macOS · Android</p></div>
           </div>
           <p class="desc">Protege o iPhone inteiro com DNS criptografado e bloqueia no Safari o que você não quer ver. <b>Pagamento único, sem coleta de dados.</b></p>
-          <div class="badges"><span class="badge b-info">Na loja</span><span class="badge b-warn">Beta</span></div>
+          <div class="badges"><span class="badge b-ok live">Na App Store</span><span class="badge b-warn">Android em teste</span></div>
           <ol class="tl">
-            <li class="done"><b>Mac</b> na Mac App Store</li>
-            <li class="now"><b>iPhone</b> <code>2.0.2</code> enviado à revisão da Apple em 13/11, beta via TestFlight</li>
+            <li class="done"><b>Mac</b> <code>2.0.2</code> na Mac App Store</li>
+            <li class="done"><b>iPhone</b> <code>2.0.2</code> aprovado pela Apple e na App Store</li>
             <li class="now"><b>Android</b> em teste fechado <code>2.0.9</code>, lista de testadores em análise na Google</li>
           </ol>
           <div class="stack"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Kotlin</span></div>
@@ -398,8 +398,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
             <img src="assets/apps/blindado-3.jpg?v=20261017" alt="Terceira tela do app Blindado" loading="lazy" onerror="this.remove()">
           </div>
           <div class="links">
-            <a href="https://apps.apple.com/br/app/blindado/id6814943917?mt=12" target="_blank" rel="noopener">Mac App Store</a>
-            <a href="https://testflight.apple.com/join/Evt1DGrb" target="_blank" rel="noopener" data-beta-app="blindado">Beta iPhone</a>
+            <a href="https://apps.apple.com/br/app/blindado-aparelho-protegido/id6814943917" target="_blank" rel="noopener">App Store</a>
+            <a href="#beta" data-beta-app="blindado" hidden>Beta Android</a>
             <a href="https://guike-zip.github.io/blindado/" target="_blank" rel="noopener">Site</a>
           </div>
         </article>
@@ -788,8 +788,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--border);background:var(--b
     consentValue: "Concordo", privacyEmail: "guilherme.avieiras@gmail.com", retentionDays: 90
   };
   var APPS = [
-    { id: "blindado", name: "Blindado", icon: "assets/apps/blindado-icon.png", open: true, platforms: ["iphone", "android"],
-      testflight: "https://testflight.apple.com/join/Evt1DGrb", note: "iPhone, iPad, Mac e Android" },
+    { id: "blindado", name: "Blindado", icon: "assets/apps/blindado-icon.png", open: true, platforms: ["android"],
+      note: "Android (iPhone, iPad e Mac já na App Store)" },
     { id: "lashflow", name: "LashFlow", icon: "assets/apps/lashflow-icon.png", open: true, platforms: ["iphone"],
       testflight: "https://testflight.apple.com/join/G9wFGhkK", note: "iPhone (Android em teste fechado)" },
     { id: "estacione", name: "Estacione Fácil", icon: "assets/apps/estacione-icon.png", open: true, platforms: ["android"],
