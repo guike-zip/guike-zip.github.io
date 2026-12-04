@@ -27,7 +27,7 @@
 <meta property="og:title" content="Apps, sites e sistemas inteligentes para o seu negócio">
 <meta property="og:description" content="Do primeiro rascunho à loja, com automação e IA onde faz sentido. Veja os apps que eu criei e chame no direct.">
 <meta property="og:url" content="https://guike-zip.github.io/">
-<meta property="og:image" content="https://guike-zip.github.io/servicos/img/blindado-1-inicio.jpg">
+<meta property="og:image" content="https://guike-zip.github.io/assets/apps/iaura-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -100,16 +100,16 @@ section{padding-block:var(--s6)}
 .hero .lead{margin-bottom:var(--s4)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
 .hero-note{margin-top:var(--s3);font-size:15px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,20px);align-items:center;padding:var(--s2) 0}
-.phone{position:relative;aspect-ratio:9/19.2;border-radius:clamp(18px,3.4vw,40px);padding:clamp(3px,.7vw,8px);background:linear-gradient(160deg,#3a3a3d,#1b1b1e 50%,#09090b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),var(--shadow-up);transition:transform .35s var(--ease)}
-.phone .screen{position:relative;width:100%;height:100%;border-radius:clamp(15px,2.8vw,32px);overflow:hidden;background:var(--tint,#222)}
-.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phone .screen::after{content:"";position:absolute;top:2.2%;left:50%;width:30%;height:2.8%;transform:translateX(-50%);background:#000;border-radius:var(--pill)}
-.phone.p1{--tint:var(--iaura);transform:translateY(20px)}
-.phone.p2{--tint:var(--blindado);transform:translateY(-16px)}
-.phone.p3{--tint:var(--movase);transform:translateY(20px)}
-@media(hover:hover){.phone:hover{transform:translateY(-10px)!important}}
-.phone .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(11px,1.6vw,20px);letter-spacing:-.02em;text-align:center;padding:8px}
+.hero-shots{display:flex;justify-content:center;align-items:center;padding:var(--s3) 0;max-width:560px;margin-inline:auto;width:100%}
+.hero-shots .shot{width:46%;margin-left:-19%;position:relative}
+.hero-shots .shot:first-child{margin-left:0}
+.hero-shots .s1{transform:rotate(-6deg) translateY(16px);z-index:1}
+.hero-shots .s2{transform:scale(1.1) translateY(-8px);z-index:3}
+.hero-shots .s3{transform:rotate(6deg) translateY(16px);z-index:2}
+@media(min-width:700px){.hero-shots .shot{width:40%;margin-left:-10%}}
+.shot{display:block;margin:0;border-radius:32px;overflow:hidden;background:var(--sand);aspect-ratio:1320/2868;box-shadow:0 0 0 1px rgba(17,17,20,.08),0 2px 0 rgba(17,17,20,.05),0 28px 48px -20px rgba(17,17,20,.5);transition:transform .3s var(--ease)}
+.shot img{display:block;width:100%;height:auto}
+@media(max-width:480px){.shot{border-radius:28px}}
 
 /* proof strip */
 .strip{padding-block:var(--s4);border-block:1px solid var(--line);background:var(--card)}
@@ -174,9 +174,12 @@ section{padding-block:var(--s6)}
 .app .btn{min-height:48px;font-size:16px}
 .app .btn-app{background:var(--cd);color:#fff}
 .app .btn-app:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px var(--cd);color:#fff}
-.app-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,16px);max-width:520px;margin-inline:auto;width:100%;position:relative}
-.app-shots .phone:nth-child(2){transform:translateY(-14px)}
-.app-shots .phone{--tint:var(--c)}
+.app>*{min-width:0}
+.app-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:8px 4px 28px;margin-inline:-4px;scrollbar-width:none;position:relative}
+.app-shots::-webkit-scrollbar{display:none}
+.app-shots .shot{flex:0 0 min(62%,240px);scroll-snap-align:center}
+@media(min-width:900px){.app-shots{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:8px 0 28px;margin-inline:0}.app-shots .shot{flex:none}}
+@media(hover:hover){.app-shots .shot:hover{transform:translateY(-6px)}}
 .mini{display:grid;gap:var(--s3);margin-top:var(--s3)}
 @media(min-width:700px){.mini{grid-template-columns:repeat(2,1fr)}}
 .mini div{background:var(--card);border-radius:var(--r-md);padding:var(--s3);display:flex;gap:16px;align-items:center;box-shadow:var(--shadow)}
@@ -248,7 +251,7 @@ footer a{color:var(--ink);font-weight:600}
   html{scroll-behavior:auto}
   .js .rv{opacity:1;transform:none;transition:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  .phone,.phone:hover,.pcard:hover,.svc:hover,.btn:hover,.opt:hover span{transform:none!important}
+  .shot,.shot:hover,.pcard:hover,.svc:hover,.btn:hover,.opt:hover span{transform:none!important}
 }
 </style>
 </head>
@@ -287,10 +290,10 @@ footer a{color:var(--ink);font-weight:600}
       </div>
       <p class="hero-note"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Proposta por escrito antes de qualquer pagamento.</p>
     </div>
-    <div class="phones" aria-label="Prints reais dos apps IAURA, Blindado e Movase">
-      <div class="phone p1 rv"><div class="screen"><span class="fallback">IAURA</span><img src="assets/apps/iaura-1.jpg" width="390" height="844" alt="Tela do app IAURA com a busca de psicólogos" onerror="this.remove()"></div></div>
-      <div class="phone p2 rv"><div class="screen"><span class="fallback">Blindado</span><img src="assets/apps/blindado-1.jpg" width="390" height="844" alt="Tela inicial do app Blindado com o DNS criptografado ativo" onerror="this.remove()"></div></div>
-      <div class="phone p3 rv"><div class="screen"><span class="fallback">Movase</span><img src="assets/apps/movase-1.jpg" width="390" height="844" alt="Tela do app Movase com parceiros de treino no mapa" onerror="this.remove()"></div></div>
+    <div class="hero-shots" aria-label="Quadros das lojas dos apps IAURA, Blindado e Movase">
+      <figure class="shot s1"><img src="assets/apps/iaura-1.jpg" width="780" height="1695" alt="IAURA, aba Encontrar: busca de psicólogos com CRP"></figure>
+      <figure class="shot s2"><img src="assets/apps/blindado-1.jpg" width="780" height="1695" alt="Blindado, tela inicial com o DNS criptografado ativo"></figure>
+      <figure class="shot s3"><img src="assets/apps/movase-1.jpg" width="780" height="1695" alt="Movase, mapa com parceiros de treino por perto"></figure>
     </div>
   </div>
 </section>
@@ -429,10 +432,10 @@ footer a{color:var(--ink);font-weight:600}
           <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.iaura.app" target="_blank" rel="noopener">Google Play</a>
         </div>
       </div>
-      <div class="app-shots" aria-label="Prints do app IAURA">
-        <div class="phone"><div class="screen"><img src="assets/apps/iaura-1.jpg" width="390" height="844" alt="IAURA: busca de psicólogos" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/iaura-2.jpg" width="390" height="844" alt="IAURA: perfil de um psicólogo" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/iaura-3.jpg" width="390" height="844" alt="IAURA: peça um psicólogo e escolha o valor da sessão" loading="lazy" onerror="this.remove()"></div></div>
+      <div class="app-shots" role="group" tabindex="0" aria-label="Quadros do app IAURA">
+        <figure class="shot"><img src="assets/apps/iaura-1.jpg" width="780" height="1695" alt="IAURA, aba Encontrar: busca de psicólogos com CRP" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/iaura-2.jpg" width="780" height="1695" alt="IAURA, perfil do psicólogo com CRP e contato" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/iaura-3.jpg" width="780" height="1695" alt="IAURA, lista de psicólogos com resultados da busca" loading="lazy"></figure>
       </div>
     </article>
 
@@ -446,10 +449,10 @@ footer a{color:var(--ink);font-weight:600}
           <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=fit.movase.app" target="_blank" rel="noopener">Google Play</a>
         </div>
       </div>
-      <div class="app-shots" aria-label="Prints do app Movase">
-        <div class="phone"><div class="screen"><img src="assets/apps/movase-1.jpg" width="390" height="844" alt="Movase: mapa de parceiros" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/movase-2.jpg" width="390" height="844" alt="Movase: perfil de um parceiro de treino" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/movase-3.jpg" width="390" height="844" alt="Movase: academias em destaque" loading="lazy" onerror="this.remove()"></div></div>
+      <div class="app-shots" role="group" tabindex="0" aria-label="Quadros do app Movase">
+        <figure class="shot"><img src="assets/apps/movase-1.jpg" width="780" height="1695" alt="Movase, mapa com parceiros de treino por perto" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/movase-2.jpg" width="780" height="1695" alt="Movase, check-in na academia" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/movase-3.jpg" width="780" height="1695" alt="Movase, tela Explorar com academias e parceiros" loading="lazy"></figure>
       </div>
     </article>
 
@@ -463,10 +466,10 @@ footer a{color:var(--ink);font-weight:600}
           <a class="btn btn-ghost" href="https://guike-zip.github.io/blindado/" target="_blank" rel="noopener">Conhecer o site</a>
         </div>
       </div>
-      <div class="app-shots" aria-label="Prints do app Blindado">
-        <div class="phone"><div class="screen"><img src="assets/apps/blindado-1.jpg" width="390" height="844" alt="Blindado: tela inicial" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/blindado-2.jpg" width="390" height="844" alt="Blindado: bloqueador do Safari" loading="lazy" onerror="this.remove()"></div></div>
-        <div class="phone"><div class="screen"><img src="assets/apps/blindado-3.jpg" width="390" height="844" alt="Blindado: teste de proteção" loading="lazy" onerror="this.remove()"></div></div>
+      <div class="app-shots" role="group" tabindex="0" aria-label="Quadros do app Blindado">
+        <figure class="shot"><img src="assets/apps/blindado-1.jpg" width="780" height="1695" alt="Blindado, tela inicial com o DNS criptografado ativo" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/blindado-2.jpg" width="780" height="1695" alt="Blindado, filtros de conteúdo" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/blindado-3.jpg" width="780" height="1695" alt="Blindado, teste de proteção" loading="lazy"></figure>
       </div>
     </article>
 
