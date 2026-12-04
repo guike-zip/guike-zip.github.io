@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>O seu negócio no celular do seu cliente · guike.zip</title>
+<title>Onde o seu negócio perde tempo e dinheiro? · guike.zip</title>
 <meta name="description" content="Apps para iPhone e Android, sites e sistemas sob medida, com automação e IA onde fizer sentido. Tudo no seu nome, pagamento por etapas e proposta por escrito.">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="canonical" href="https://guike-zip.github.io/">
@@ -84,6 +84,7 @@ section{padding-block:var(--s6)}
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
 @media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}}
 .hero h1{margin-bottom:var(--s3)}
+@media(min-width:1024px){.hero h1{font-size:clamp(44px,7.5vw,96px)}}
 .hero .lead{margin-bottom:var(--s4)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
 .hero-note{margin-top:var(--s3);font-size:15px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
@@ -130,24 +131,14 @@ section{padding-block:var(--s6)}
 @media(min-width:1024px){.diag{grid-template-columns:.8fr 1.2fr}}
 .diag fieldset{border:0;padding:0;margin:0 0 var(--s4)}
 .diag legend{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:var(--s2);padding:0}
-.opts{display:grid;gap:10px}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 20px;border-radius:var(--r-sm);background:var(--card);font-weight:600;border:2px solid transparent;transition:border-color .2s,transform .2s var(--ease)}
-.opt span::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-2);flex:none;transition:all .2s}
-.opt input:checked+span{border-color:var(--ink)}
-.opt input:checked+span::before{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
-.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-@media(hover:hover){.opt:hover span{transform:translateX(4px)}}
-.result{background:var(--card);border-radius:var(--r-md);padding:clamp(24px,3vw,40px);align-self:start;position:sticky;top:96px}
-.result .empty{color:var(--ink-2)}
-.result .tag{display:inline-block;padding:6px 14px;border-radius:var(--pill);background:var(--bg);font-weight:700;font-size:14px;margin-bottom:var(--s2)}
-.result h3{margin-bottom:8px}
-.result .price{font-weight:800;font-size:20px;margin-bottom:var(--s2)}
-.result .why{color:var(--ink-2);margin-bottom:var(--s3)}
-.result .acts{display:flex;flex-wrap:wrap;gap:12px}
-.result .status{margin-top:var(--s2);font-size:15px;font-weight:600;color:var(--blindado-deep);min-height:24px}
-.result textarea{width:100%;margin-top:12px;border-radius:var(--r-sm);border:2px solid var(--line);padding:14px;font:inherit;font-size:15px;min-height:130px;background:var(--bg)}
+.diag .q{margin:0 0 var(--s4)}
+.diag .q-label{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:var(--s2)}
+.diag .ans{display:block;width:100%;min-height:96px;padding:14px 18px;border-radius:var(--r-sm);border:2px solid transparent;background:var(--card);font:inherit;font-size:16px;line-height:1.5;color:var(--ink);resize:vertical;transition:border-color .2s}
+.diag .ans:focus{outline:0;border-color:var(--ink)}
+.diag .ans::placeholder{color:var(--ink-2);opacity:.7}
+.diag-acts{display:flex;flex-wrap:wrap;gap:12px}
+.diag .status{margin-top:var(--s2);font-size:15px;font-weight:600;color:var(--blindado-deep);min-height:24px}
+.diag .copy-fallback{width:100%;margin-top:12px;border-radius:var(--r-sm);border:2px solid var(--line);padding:14px;font:inherit;font-size:16px;min-height:130px;background:var(--bg)}
 
 /* apps */
 .app{display:grid;gap:var(--s4);align-items:center;background:var(--card);border-radius:var(--r-lg);padding:clamp(24px,4vw,56px);margin-bottom:var(--s3);box-shadow:var(--shadow);overflow:hidden;position:relative}
@@ -209,6 +200,11 @@ section{padding-block:var(--s6)}
 .svc-note{margin-top:var(--s3);color:var(--ink-2);font-size:16px}
 
 /* steps */
+.app-sum{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;gap:10px}
+@media(min-width:900px){.app-sum{grid-template-columns:repeat(2,1fr);column-gap:var(--s4)}}
+.app-sum li{position:relative;padding-left:22px;color:var(--ink-2);font-size:17px;line-height:1.45}
+.app-sum li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.app-sum b{color:var(--ink);font-weight:800}
 .steps{display:grid;gap:var(--s2);counter-reset:s;padding:0;margin:0;list-style:none}
 @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
 .steps li{background:var(--card);border-radius:var(--r-md);padding:var(--s3);counter-increment:s;box-shadow:var(--shadow)}
@@ -255,7 +251,7 @@ footer a{color:var(--ink);font-weight:600}
   html{scroll-behavior:auto}
   .js .rv{opacity:1;transform:none;transition:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  .shot,.shot:hover,.pcard:hover,.svc:hover,.btn:hover,.opt:hover span{transform:none!important}
+  .shot,.shot:hover,.pcard:hover,.svc:hover,.btn:hover{transform:none!important}
 }
 </style>
 <script type="application/ld+json">
@@ -339,14 +335,14 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Apps, sites e sistemas sob medida</span>
-      <h1 id="h1" class="h-xl">O seu negócio no <span class="grad">celular do seu cliente</span></h1>
-      <p class="lead">Eu, Guilherme, desenho e construo o app, o site ou o sistema que o seu negócio precisa, com automação e IA onde fizer sentido. Tudo no seu nome, do código à conta da loja.</p>
+      <h1 id="h1" class="h-xl">Onde o seu negócio perde <span class="grad">tempo e dinheiro?</span></h1>
+      <p class="lead">Eu, Guilherme, acompanho de perto como a sua equipe trabalha para entender onde o processo trava. A gente define o que precisa melhorar, e eu coloco a solução no ar: um app, um sistema ou um agente de IA, conforme o problema.</p>
       <div class="hero-cta">
         <a class="btn btn-main btn-lg" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">
           <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
           Chamar no direct do Instagram
         </a>
-        <a class="btn btn-ghost btn-lg" href="#diagnostico">Descobrir o que eu preciso</a>
+        <a class="btn btn-ghost btn-lg" href="#diagnostico">Contar onde trava</a>
       </div>
       <p class="hero-note"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Proposta por escrito antes de qualquer pagamento.</p>
     </div>
@@ -423,54 +419,32 @@ footer a{color:var(--ink);font-weight:600}
     <div class="diag">
       <div class="rv">
         <span class="eyebrow">Diagnóstico de 3 perguntas</span>
-        <h2 id="h-diag" class="h-lg" style="margin-bottom:16px">Qual é o seu próximo passo?</h2>
-        <p class="lead">Responda e veja o que faz mais sentido para o seu caso. No fim, copie o resumo e cole no direct para eu já chegar entendendo o seu cenário.</p>
+        <h2 id="h-diag" class="h-lg" style="margin-bottom:16px">Me conte onde o trabalho trava.</h2>
+        <p class="lead">Responda com as suas palavras, do jeito que explicaria para alguém da equipe. No fim, copie o resumo e cole no direct para eu já chegar entendendo o seu cenário.</p>
       </div>
       <div class="rv">
         <form id="diagForm" novalidate>
-          <fieldset>
-            <legend>1. O que você quer resolver primeiro?</legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q1" value="app"><span>Ter um app do meu negócio nas lojas</span></label>
-              <label class="opt"><input type="radio" name="q1" value="landing"><span>Atrair clientes novos pela internet</span></label>
-              <label class="opt"><input type="radio" name="q1" value="sistema"><span>Organizar a operação por dentro</span></label>
-              <label class="opt"><input type="radio" name="q1" value="site"><span>Ser encontrado no Google</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>2. Como está o seu negócio hoje?</legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q2" value="nada"><span>Ainda sem presença online</span></label>
-              <label class="opt"><input type="radio" name="q2" value="evoluir"><span>Tenho site ou redes, quero evoluir</span></label>
-              <label class="opt"><input type="radio" name="q2" value="manual"><span>Tudo em planilha e WhatsApp</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>3. O que o seu cliente mais precisa fazer?</legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q3" value="agendar"><span>Agendar e pagar</span></label>
-              <label class="opt"><input type="radio" name="q3" value="orcar"><span>Conhecer e pedir orçamento</span></label>
-              <label class="opt"><input type="radio" name="q3" value="resposta"><span>Tirar dúvidas com rapidez</span></label>
-            </div>
-          </fieldset>
-        </form>
-        <div class="result" id="result" aria-live="polite">
-          <p class="empty" id="resEmpty">Responda as 3 perguntas e a recomendação aparece aqui.</p>
-          <div id="resBody" hidden>
-            <span class="tag" id="resTag"></span>
-            <h3 class="h-md" id="resName"></h3>
-            <p class="price" id="resPrice"></p>
-            <p class="why" id="resWhy"></p>
-            <div class="acts">
-              <button type="button" class="btn btn-main" id="copyBtn">
-                <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiar resumo
-              </button>
-              <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Abrir o direct</a>
-            </div>
-            <p class="status" id="copyStatus" role="status"></p>
-            <textarea id="copyText" readonly aria-label="Resumo para colar no direct" hidden></textarea>
+          <div class="q">
+            <label class="q-label" for="q1">1. Que tarefa toma mais tempo ou gera mais retrabalho hoje?</label>
+            <textarea class="ans" id="q1" name="q1" rows="3" placeholder="Ex.: confirmar horários com cada cliente pelo WhatsApp"></textarea>
           </div>
-        </div>
+          <div class="q">
+            <label class="q-label" for="q2">2. Como ela é feita e quem precisa participar?</label>
+            <textarea class="ans" id="q2" name="q2" rows="3"></textarea>
+          </div>
+          <div class="q">
+            <label class="q-label" for="q3">3. O que deveria acontecer no lugar?</label>
+            <textarea class="ans" id="q3" name="q3" rows="3"></textarea>
+          </div>
+          <div class="diag-acts">
+            <button type="button" class="btn btn-main" id="copyBtn">
+              <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiar resumo para o direct
+            </button>
+            <a class="btn btn-ghost" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Abrir o direct</a>
+          </div>
+          <p class="status" id="copyStatus" role="status"></p>
+          <textarea id="copyText" class="copy-fallback" readonly aria-label="Resumo para colar no direct" hidden></textarea>
+        </form>
       </div>
     </div>
   </div>
@@ -481,7 +455,14 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Prova de verdade</span>
-      <h2 id="h-apps" class="h-lg">Cinco apps que eu construí e que estão nas lojas.</h2>
+      <h2 id="h-apps" class="h-lg">Cinco apps que eu construí.</h2>
+      <ul class="app-sum">
+        <li style="--c:var(--iaura)"><b>IAURA:</b> encontrar psicólogos e pedir atendimento</li>
+        <li style="--c:var(--movase)"><b>Movase:</b> encontrar parceiros de treino e academias</li>
+        <li style="--c:var(--estacione)"><b>Estacione Fácil:</b> reservar vagas de estacionamento por hora, dia ou mês</li>
+        <li style="--c:var(--blindado)"><b>Blindado:</b> usar DNS criptografado e bloquear conteúdo no Safari</li>
+        <li style="--c:var(--lashflow)"><b>LashFlow:</b> organizar agenda, anamnese e histórico de atendimentos</li>
+      </ul>
     </div>
 
     <article class="app rv" style="--c:var(--iaura);--cd:var(--iaura-deep)">
@@ -586,8 +567,8 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Serviços e valores</span>
-      <h2 id="h-svc" class="h-lg">Quatro caminhos, com preço à vista.</h2>
-      <p class="lead">Os valores abaixo são o ponto de partida. A proposta final vem por escrito, depois de entender o seu escopo.</p>
+      <h2 id="h-svc" class="h-lg">Quanto custa começar.</h2>
+      <p class="lead">Os valores abaixo são pontos de partida. A proposta diz o que entra em cada etapa, o que fica para depois e quanto você paga por entrega.</p>
     </div>
     <div class="svcs">
       <article class="svc svc-app rv" data-od-id="svc-app" aria-labelledby="svc-app-title">
@@ -664,13 +645,13 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Como funciona</span>
-      <h2 id="h-how" class="h-lg">Do primeiro direct até a loja.</h2>
+      <h2 id="h-how" class="h-lg">Do processo de hoje à solução em uso.</h2>
     </div>
     <ol class="steps">
-      <li class="rv"><h3>Conversa</h3><p>Você me conta o negócio no direct. Eu entendo o objetivo e devolvo uma proposta por escrito.</p></li>
-      <li class="rv"><h3>Protótipo</h3><p>Antes de construir, você vê e clica nas telas. Ajustamos o que for preciso.</p></li>
-      <li class="rv"><h3>Construção</h3><p>Desenvolvimento por etapas, com pagamento conforme cada entrega.</p></li>
-      <li class="rv"><h3>Na loja</h3><p>Publicação nas lojas ou no ar, tudo no seu nome. O código e as contas são seus.</p></li>
+      <li class="rv"><h3>Definir o resultado</h3><p>Combinamos o que precisa mudar e como vamos saber se melhorou.</p></li>
+      <li class="rv"><h3>Acompanhar o trabalho</h3><p>Vejo como a equipe faz hoje, onde espera, onde refaz e onde perde dinheiro. Antes de automatizar uma etapa, pergunto se ela ainda precisa existir.</p></li>
+      <li class="rv"><h3>Colocar no ar</h3><p>Construo por etapas e ponho a solução para rodar com quem vai usá-la no dia a dia.</p></li>
+      <li class="rv"><h3>Deixar pronto para repetir</h3><p>Documento as regras, a configuração e como colocar a solução em uso em outra equipe ou unidade.</p></li>
     </ol>
   </div>
 </section>
@@ -698,8 +679,8 @@ footer a{color:var(--ink);font-weight:600}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="final rv">
-      <h2 class="h-lg">Vamos colocar o seu negócio no celular do seu cliente?</h2>
-      <p>Me chame no direct, conte em duas linhas o que você faz e eu respondo com os próximos passos.</p>
+      <h2 class="h-lg">Me conte o que mais dá trabalho hoje.</h2>
+      <p>Pode começar assim: “Hoje a gente faz ___ e o problema é ___.”</p>
       <a class="btn btn-lg" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">
         <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
         Chamar no direct do Instagram
@@ -739,68 +720,31 @@ footer a{color:var(--ink);font-weight:600}
     els.forEach(function(e,i){ e.style.transitionDelay=((i%3)*60)+'ms'; io.observe(e); });
   }
 
-  /* diagnostic */
-  var SERVICES={
-    app:{name:'App sob medida',price:'primeira etapa a partir de R$ 12.000',tag:'App'},
-    landing:{name:'Landing page',price:'a partir de R$ 1.900',tag:'Landing page'},
-    sistema:{name:'Sistema sob medida',price:'a partir de R$ 18.000',tag:'Sistema'},
-    site:{name:'Site com seu nome',price:'a partir de R$ 790',tag:'Site'}
-  };
-  var Q1={app:'ter um app nas lojas',landing:'atrair clientes novos pela internet',sistema:'organizar a operação por dentro',site:'ser encontrado no Google'};
-  var Q2={nada:'ainda sem presença online',evoluir:'já tenho site ou redes e quero evoluir',manual:'tudo em planilha e WhatsApp'};
-  var Q3={agendar:'agendar e pagar',orcar:'conhecer e pedir orçamento',resposta:'tirar dúvidas com rapidez'};
-  var form=document.getElementById('diagForm');
-  var empty=document.getElementById('resEmpty'), body=document.getElementById('resBody');
-  var current=null;
-
-  function val(n){ var c=form.querySelector('input[name="'+n+'"]:checked'); return c?c.value:null; }
-  function recommend(){
-    var a=val('q1'), b=val('q2'), c=val('q3');
-    if(!a||!b||!c){ empty.hidden=false; body.hidden=true; current=null; return; }
-    var s={app:0,landing:0,sistema:0,site:0};
-    s[a]+=3;
-    if(b==='nada'){ s.site+=1; s.landing+=1; }
-    if(b==='evoluir'){ s.app+=1; }
-    if(b==='manual'){ s.sistema+=2; }
-    if(c==='agendar'){ s.app+=2; }
-    if(c==='orcar'){ s.landing+=2; s.site+=1; }
-    if(c==='resposta'){ s.app+=1; s.sistema+=1; }
-    var best=a, max=-1;
-    Object.keys(s).forEach(function(k){ if(s[k]>max||(s[k]===max&&k===a)){ max=s[k]; best=k; } });
-    var svc=SERVICES[best];
-    var why={
-      app:'Comece pela função mais importante para o seu cliente e escolha a primeira loja: App Store ou Google Play.',
-      landing:'Uma página direta, pensada para o visitante virar contato. É o jeito mais rápido de começar a atrair clientes.',
-      sistema:'Tirar a operação das planilhas e centralizar em um painel feito para o seu fluxo, com cada pessoa vendo só o que precisa.',
-      site:'Um site com o seu nome, rápido e bem estruturado, para o Google entender o que você faz e o cliente chamar com um toque.'
-    }[best];
-    var resumo=['Oi, Guilherme! Fiz o diagnóstico no seu portfólio.',
-      '• Quero: '+Q1[a],
-      '• Hoje: '+Q2[b],
-      '• Meu cliente precisa: '+Q3[c],
-      '• Recomendação: '+svc.name+' ('+svc.price+')',
-      'Podemos conversar?'].join('\n');
-    current=resumo;
-    document.getElementById('resTag').textContent='Recomendação para você';
-    document.getElementById('resName').textContent=svc.name;
-    document.getElementById('resPrice').textContent=svc.price.charAt(0).toUpperCase()+svc.price.slice(1);
-    document.getElementById('resWhy').textContent=why;
-    document.getElementById('copyStatus').textContent='';
-    var ta=document.getElementById('copyText'); ta.value=resumo; ta.hidden=true;
-    empty.hidden=true; body.hidden=false;
+  /* diagnostic: free answers become a summary for the direct */
+  var LABELS=['O que mais toma tempo hoje','Como é feito e quem participa','O que deveria acontecer'];
+  function resumo(){
+    var linhas=[];
+    ['q1','q2','q3'].forEach(function(id,i){
+      var v=document.getElementById(id).value.replace(/\s+/g,' ').trim();
+      if(v) linhas.push('• '+LABELS[i]+': '+v);
+    });
+    if(!linhas.length) return null;
+    return ['Oi, Guilherme! Respondi o diagnóstico no seu site.'].concat(linhas,['Podemos conversar?']).join('\n');
   }
-  form.addEventListener('change', recommend);
-  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  document.getElementById('diagForm').addEventListener('submit', function(e){ e.preventDefault(); });
 
   document.getElementById('copyBtn').addEventListener('click', function(){
-    if(!current) return;
     var st=document.getElementById('copyStatus'), ta=document.getElementById('copyText');
+    var current=resumo();
+    if(!current){ st.textContent='Responda pelo menos uma pergunta para montar o resumo.'; document.getElementById('q1').focus(); return; }
+    ta.value=current;
     function fallback(){
       ta.hidden=false; ta.focus(); ta.select();
       st.textContent='Seu navegador bloqueou a cópia. Selecionei o texto: use Ctrl+C (ou Copiar) e cole no direct.';
     }
     if(navigator.clipboard && window.isSecureContext){
       navigator.clipboard.writeText(current).then(function(){
+        ta.hidden=true;
         st.textContent='Resumo copiado. Agora é só colar no direct.';
       }).catch(fallback);
     } else { fallback(); }
