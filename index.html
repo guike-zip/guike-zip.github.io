@@ -4,20 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<script>
-/* Sai do navegador embutido do Instagram (direct e copiar resumo funcionam melhor fora dele) */
-(function () {
-  var ua = navigator.userAgent || '';
-  if (!/Instagram|FBAN|FBAV/i.test(ua)) return;
-  var host = location.host, path = location.pathname;
-  if (/Android/i.test(ua)) {
-    if (location.search.indexOf('fora=1') > -1) return;
-    location.replace('intent://' + host + path + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://' + host + path + '?fora=1') + ';end');
-  } else if (/iPhone|iPad|iPod/i.test(ua)) {
-    location.replace('x-safari-https://' + host + path);
-  }
-})();
-</script>
 <title>O seu negócio no celular do seu cliente · guike.zip</title>
 <meta name="description" content="Apps para iPhone e Android, sites e sistemas sob medida, com automação e IA onde fizer sentido. Tudo no seu nome, pagamento por etapas e proposta por escrito.">
 <meta name="theme-color" content="#f5f4f0">
