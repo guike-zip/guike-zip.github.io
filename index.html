@@ -27,6 +27,7 @@
 :root{
   --bg:#f5f4f0; --ink:#111114; --ink-2:#4a4a52; --card:#fff; --sand:#e6e3dc; --line:#dcd8cf;
   --iaura:#3f73ad; --iaura-deep:#2c5a8e; --movase:#e8700f; --movase-deep:#a84d00; --blindado:#16894a; --blindado-deep:#0f6a38;
+  --estacione:#0e6b56; --estacione-deep:#0b5847; --lashflow:#c98a92; --lashflow-deep:#823e50;
   --r-sm:24px; --r-md:32px; --r-lg:40px; --pill:999px;
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
   --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -81,19 +82,19 @@ section{padding-block:var(--s6)}
 /* hero */
 .hero{padding-top:var(--s5);padding-bottom:var(--s6)}
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
-@media(min-width:1024px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:var(--s4)}}
+@media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}}
 .hero h1{margin-bottom:var(--s3)}
 .hero .lead{margin-bottom:var(--s4)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
 .hero-note{margin-top:var(--s3);font-size:15px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
-.hero-shots{display:flex;justify-content:center;align-items:center;padding:var(--s3) 0;max-width:560px;margin-inline:auto;width:100%}
-.hero-shots .shot{width:46%;margin-left:-19%;position:relative}
-.hero-shots .shot:first-child{margin-left:0}
-.hero-shots .s1{transform:rotate(-6deg) translateY(16px);z-index:1}
-.hero-shots .s2{transform:scale(1.1) translateY(-8px);z-index:3}
-.hero-shots .s3{transform:rotate(6deg) translateY(16px);z-index:2}
-@media(min-width:700px){.hero-shots .shot{width:40%;margin-left:-10%}}
-.shot{display:block;margin:0;border-radius:32px;overflow:hidden;background:var(--sand);aspect-ratio:1320/2868;box-shadow:0 0 0 1px rgba(17,17,20,.08),0 2px 0 rgba(17,17,20,.05),0 28px 48px -20px rgba(17,17,20,.5);transition:transform .3s var(--ease)}
+.hero-shots{display:grid;grid-template-columns:repeat(100,minmax(0,1fr));align-items:center;isolation:isolate;padding:var(--s2) 0 var(--s4);max-width:640px;margin-inline:auto;width:100%}
+.hero-shots .shot{grid-row:1;min-width:0}
+.hero-shot-iaura{grid-column:34 / 68;z-index:5}
+.hero-shot-movase{grid-column:18 / 48;z-index:4;transform:translateY(8px) rotate(-6deg)}
+.hero-shot-estacione{grid-column:54 / 84;z-index:3;transform:translateY(8px) rotate(6deg)}
+.hero-shot-blindado{grid-column:5 / 30;z-index:2;transform:translateY(20px) rotate(-9deg)}
+.hero-shot-lashflow{grid-column:72 / 97;z-index:1;transform:translateY(20px) rotate(9deg)}
+.shot{display:block;margin:0;border-radius:32px;overflow:hidden;background:var(--sand);box-shadow:0 0 0 1px rgba(17,17,20,.08),0 2px 0 rgba(17,17,20,.05),0 28px 48px -20px rgba(17,17,20,.5);transition:transform .3s var(--ease)}
 .shot img{display:block;width:100%;height:auto}
 @media(max-width:480px){.shot{border-radius:28px}}
 
@@ -163,22 +164,14 @@ section{padding-block:var(--s6)}
 .app>*{min-width:0}
 .app-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:8px 4px 28px;margin-inline:-4px;scrollbar-width:none;position:relative}
 .app-shots::-webkit-scrollbar{display:none}
-.app-shots .shot{flex:0 0 min(62%,240px);scroll-snap-align:center}
+.app-shots .shot{flex:0 0 min(62%,240px);align-self:start;scroll-snap-align:center}
 @media(min-width:900px){.app-shots{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:8px 0 28px;margin-inline:0}.app-shots .shot{flex:none}}
 @media(hover:hover){.app-shots .shot:hover{transform:translateY(-6px)}}
-.mini{display:grid;gap:var(--s3);margin-top:var(--s3)}
-@media(min-width:700px){.mini{grid-template-columns:repeat(2,1fr)}}
-.mini div{background:var(--card);border-radius:var(--r-md);padding:var(--s3);display:flex;gap:16px;align-items:center;box-shadow:var(--shadow)}
-.mini img{width:56px;height:56px;border-radius:16px;background:var(--sand);flex:none}
-.mini b{display:block;font-size:19px;letter-spacing:-.02em}
-.mini span{color:var(--ink-2);font-size:15px;line-height:1.4;display:block}
-
 /* services */
 .svcs{display:grid;gap:var(--s3)}
-@media(min-width:760px){.svcs{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1100px){.svcs{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:840px){.svcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .svc{background:var(--card);border-radius:var(--r-md);padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-@media(hover:hover){.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-up)}}
+@media(hover:hover){.svc:not(.svc-app):hover{transform:translateY(-6px);box-shadow:var(--shadow-up)}}
 .svc.feat{background:var(--ink);color:#fff}
 .svc.feat p,.svc.feat .from{color:#d7d7dc}
 .svc .from{font-size:14px;font-weight:700;color:var(--ink-2);margin-top:auto}
@@ -188,6 +181,31 @@ section{padding-block:var(--s6)}
 .svc.feat .btn{background:#fff;color:var(--ink)}
 .svc.feat .btn:hover{background:var(--sand);color:var(--ink)}
 .svc .od-icon{--od-icon-size:30px}
+.svc-app{grid-column:1/-1;gap:var(--s3);padding:clamp(var(--s3),4vw,var(--s5))}
+.svc-app-head{display:grid;gap:var(--s1)}
+.svc-app-title{display:flex;align-items:center;gap:var(--s2)}
+.svc-app-grid{display:grid;gap:var(--s3);align-items:start}
+.svc-entry{background:var(--sand);border-radius:var(--r-sm);padding:clamp(var(--s2),3vw,var(--s4));display:grid;gap:var(--s1)}
+.svc-entry h4,.svc-tier dt{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.svc-entry .price{display:block;font-size:clamp(36px,5vw,64px)}
+.svc-entry .btn{justify-self:start}
+.svc-tiers{margin:0;display:grid;gap:var(--s2)}
+.svc-tier{display:grid;gap:var(--s1);padding-block:var(--s2);border-bottom:1px solid var(--line)}
+.svc-tier:first-child{padding-top:0}
+.svc-tier dd{margin:0}
+.svc-tier .from,.svc-tier .price{display:block}
+.svc-tier .price{font-size:clamp(26px,3vw,32px)}
+.svc-preferences{margin-top:var(--s4);padding:clamp(var(--s3),4vw,var(--s4));background:var(--sand);border-radius:var(--r-md)}
+.svc-preferences ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:grid;gap:var(--s2) var(--s3)}
+.svc-preferences li{padding-top:var(--s2);border-top:1px solid var(--line);min-width:0}
+.svc-preferences li strong{display:block}
+.svc-preferences p{color:var(--ink-2);font-size:16px}
+.svc-preferences .svc-fees{margin-top:var(--s2);font-weight:700}
+@media(min-width:760px){
+  .svc-app-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s4)}
+  .svc-tiers{align-self:center}
+  .svc-preferences ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .svc-note{margin-top:var(--s3);color:var(--ink-2);font-size:16px}
 
 /* steps */
@@ -240,6 +258,62 @@ footer a{color:var(--ink);font-weight:600}
   .shot,.shot:hover,.pcard:hover,.svc:hover,.btn:hover,.opt:hover span{transform:none!important}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Apps de Guilherme Santos",
+  "numberOfItems": 5,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "IAURA",
+        "description": "Diretório de psicólogos com CRP declarado."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Movase",
+        "description": "Encontre academias e parceiros de treino por perto."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Estacione Fácil",
+        "description": "Marketplace de vagas de estacionamento por hora, dia ou mês."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Blindado",
+        "description": "DNS criptografado e bloqueador de conteúdo para o Safari."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "LashFlow",
+        "description": "Agenda, anamnese digital e histórico para lash designers."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -276,10 +350,12 @@ footer a{color:var(--ink);font-weight:600}
       </div>
       <p class="hero-note"><svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Proposta por escrito antes de qualquer pagamento.</p>
     </div>
-    <div class="hero-shots" aria-label="Quadros das lojas dos apps IAURA, Blindado e Movase">
-      <figure class="shot s1"><img src="assets/apps/iaura-1.jpg" width="780" height="1695" alt="IAURA, aba Encontrar: busca de psicólogos com CRP"></figure>
-      <figure class="shot s2"><img src="assets/apps/blindado-1.jpg" width="780" height="1695" alt="Blindado, tela inicial com o DNS criptografado ativo"></figure>
-      <figure class="shot s3"><img src="assets/apps/movase-1.jpg" width="780" height="1695" alt="Movase, mapa com parceiros de treino por perto"></figure>
+    <div class="hero-shots" role="group" aria-label="Cinco apps: IAURA em destaque, Movase, Estacione Fácil, Blindado e LashFlow">
+      <figure class="shot hero-shot-iaura"><img src="assets/apps/iaura-1.jpg" width="780" height="1694" alt="IAURA, aba Encontrar: busca de psicólogos com CRP" fetchpriority="high"></figure>
+      <figure class="shot hero-shot-movase"><img src="assets/apps/movase-1.jpg" width="780" height="1694" alt="Movase, mapa com parceiros de treino por perto"></figure>
+      <figure class="shot hero-shot-estacione"><img src="assets/apps/estacione-1.jpg" width="368" height="800" alt="Estacione Fácil, tela de busca de vagas de estacionamento"></figure>
+      <figure class="shot hero-shot-blindado"><img src="assets/apps/blindado-1.jpg" width="780" height="1694" alt="Blindado, tela inicial com o DNS criptografado ativo"></figure>
+      <figure class="shot hero-shot-lashflow"><img src="assets/apps/lashflow-1.webp" width="368" height="800" alt="LashFlow, agenda de atendimentos"></figure>
     </div>
   </div>
 </section>
@@ -293,7 +369,7 @@ footer a{color:var(--ink);font-weight:600}
         <span class="chip" style="--c:var(--iaura)"><i></i>IAURA</span>
         <span class="chip" style="--c:var(--movase)"><i></i>Movase</span>
         <span class="chip" style="--c:var(--blindado)"><i></i>Blindado</span>
-        <span class="chip" style="--c:#c98a92"><i></i>LashFlow</span>
+        <span class="chip" style="--c:var(--lashflow)"><i></i>LashFlow</span>
         <span class="chip" style="--c:#0e6b56"><i></i>Estacione Fácil</span>
       </div>
       <div class="guar">
@@ -442,7 +518,20 @@ footer a{color:var(--ink);font-weight:600}
       </div>
     </article>
 
-    <article class="app rv" style="--c:var(--blindado);--cd:var(--blindado-deep)">
+    <article class="app rv" style="--c:var(--estacione);--cd:var(--estacione-deep)" data-od-id="app-estacione">
+      <div>
+        <span class="app-tag"><img src="assets/apps/estacione-icon.png" width="44" height="44" alt="" loading="lazy">Estacione Fácil · vagas de estacionamento</span>
+        <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Encontre uma vaga pelo app.</h3>
+        <p>Encontre e reserve vagas de estacionamento por hora, dia ou mês. Motorista e proprietário usam a mesma conta.</p>
+      </div>
+      <div class="app-shots" role="group" tabindex="0" aria-label="Quadros do app Estacione Fácil">
+        <figure class="shot"><img src="assets/apps/estacione-1.jpg" width="368" height="800" alt="Estacione Fácil, tela de busca de vagas de estacionamento" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/estacione-2.jpg" width="368" height="800" alt="Estacione Fácil, mapa com vagas de estacionamento" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/estacione-3.jpg" width="368" height="800" alt="Estacione Fácil, tela de reserva de vaga" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <article class="app flip rv" style="--c:var(--blindado);--cd:var(--blindado-deep)">
       <div>
         <span class="app-tag"><img src="assets/apps/blindado-icon.png" width="44" height="44" alt="" onerror="this.remove()">Blindado · DNS criptografado</span>
         <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Privacidade que qualquer pessoa liga com um toque.</h3>
@@ -459,10 +548,21 @@ footer a{color:var(--ink);font-weight:600}
       </div>
     </article>
 
-    <div class="mini">
-      <div class="rv"><img src="assets/apps/lashflow-icon.png" width="56" height="56" alt="" onerror="this.remove()"><p style="margin:0"><b>LashFlow</b><span>Gestão para lash designers: anamnese digital, agenda e histórico da cliente.</span></p></div>
-      <div class="rv"><span class="od-icon" style="display:none"></span><p style="margin:0"><b>Estacione Fácil</b><span>Marketplace de vagas de estacionamento por hora, dia ou mês, com motorista e proprietário na mesma conta.</span></p></div>
-    </div>
+    <article class="app rv" style="--c:var(--lashflow);--cd:var(--lashflow-deep)" data-od-id="app-lashflow">
+      <div>
+        <span class="app-tag"><img src="assets/apps/lashflow-icon.png" width="44" height="44" alt="" loading="lazy">LashFlow · gestão de atendimentos</span>
+        <h3 class="h-lg" style="font-size:clamp(32px,4.6vw,56px)">Agenda e fichas num só lugar.</h3>
+        <p>Agenda de atendimentos, anamnese digital e histórico por cliente, feitos para quem trabalha com extensão de cílios.</p>
+        <div class="links">
+          <a class="btn btn-app" href="https://lashflow.com.br" target="_blank" rel="noopener">Conhecer o LashFlow</a>
+        </div>
+      </div>
+      <div class="app-shots" role="group" tabindex="0" aria-label="Quadros do app LashFlow">
+        <figure class="shot"><img src="assets/apps/lashflow-1.webp" width="368" height="800" alt="LashFlow, agenda de atendimentos" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/lashflow-2.jpg" width="368" height="800" alt="LashFlow, tela de estúdios" loading="lazy"></figure>
+        <figure class="shot"><img src="assets/apps/lashflow-3.webp" width="368" height="800" alt="LashFlow, ficha de anamnese digital" loading="lazy"></figure>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -490,13 +590,35 @@ footer a{color:var(--ink);font-weight:600}
       <p class="lead">Os valores abaixo são o ponto de partida. A proposta final vem por escrito, depois de entender o seu escopo.</p>
     </div>
     <div class="svcs">
-      <article class="svc feat rv">
-        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
-        <h3 class="h-md">App</h3>
-        <p>iPhone e Android, publicado nas lojas, no nome do seu negócio.</p>
-        <span class="from">a partir de</span>
-        <span class="price od-nowrap">R$ 28.000</span>
-        <a class="btn" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero um app</a>
+      <article class="svc svc-app rv" data-od-id="svc-app" aria-labelledby="svc-app-title">
+        <div class="svc-app-head">
+          <div class="svc-app-title">
+            <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+            <h3 class="h-md" id="svc-app-title">App</h3>
+          </div>
+          <p>Só iPhone, só Android ou os dois. A proposta define o que eu entrego e o que você paga em cada etapa.</p>
+        </div>
+        <div class="svc-app-grid">
+          <div class="svc-entry" data-od-id="svc-app-entrada">
+            <h4>Primeira etapa</h4>
+            <span class="from">a partir de</span>
+            <strong class="price od-nowrap">R$ 12.000</strong>
+            <p>A função principal do seu app publicada em uma loja: App Store ou Google Play.</p>
+            <a class="btn btn-main" href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Quero um app</a>
+          </div>
+          <dl class="svc-tiers">
+            <div class="svc-tier" data-od-id="svc-app-uma-loja">
+              <dt>App em uma loja</dt>
+              <dd><span class="from">a partir de</span><strong class="price od-nowrap">R$ 18.000</strong></dd>
+              <dd><p>O escopo completo da proposta para iPhone ou Android.</p></dd>
+            </div>
+            <div class="svc-tier" data-od-id="svc-app-duas-lojas">
+              <dt>App iPhone + Android</dt>
+              <dd><span class="from">a partir de</span><strong class="price od-nowrap">R$ 28.000</strong></dd>
+              <dd><p>O app publicado na App Store e na Google Play.</p></dd>
+            </div>
+          </dl>
+        </div>
       </article>
       <article class="svc rv">
         <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg>
@@ -524,6 +646,15 @@ footer a{color:var(--ink);font-weight:600}
       </article>
     </div>
     <p class="svc-note rv">Precisa de um site institucional completo? Ele parte de <b class="od-nowrap">R$ 3.900</b>.</p>
+    <div class="svc-preferences rv" data-od-id="svc-app-preferencias" role="group" aria-labelledby="svc-preferencias-title">
+      <h3 class="h-md" id="svc-preferencias-title">Como você prefere</h3>
+      <ul>
+        <li><strong>Só o app, sem site</strong><p>Você pode contratar só o app. O site é opcional.</p></li>
+        <li><strong>Conta de desenvolvedor</strong><p>Publico na sua conta ou, quando a loja permitir, na minha e transfiro o app para a sua depois.</p></li>
+        <li><strong>Portfólio com desconto</strong><p>Se você autorizar que eu mostre o projeto no meu portfólio, podemos combinar um desconto na proposta.</p></li>
+      </ul>
+      <p class="svc-fees">As taxas das lojas são por sua conta.</p>
+    </div>
     <p class="svc-note rv">Já tem site ou app e quer melhorar? Faço <b>melhorias, upgrades e consultoria</b> sobre o que você já tem, com escopo e valor combinados por escrito. <a href="https://ig.me/m/guike.zip" target="_blank" rel="noopener">Conte o seu caso no direct</a>.</p>
   </div>
 </section>
@@ -610,7 +741,7 @@ footer a{color:var(--ink);font-weight:600}
 
   /* diagnostic */
   var SERVICES={
-    app:{name:'App para iPhone e Android',price:'a partir de R$ 28.000',tag:'App'},
+    app:{name:'App sob medida',price:'primeira etapa a partir de R$ 12.000',tag:'App'},
     landing:{name:'Landing page',price:'a partir de R$ 1.900',tag:'Landing page'},
     sistema:{name:'Sistema sob medida',price:'a partir de R$ 18.000',tag:'Sistema'},
     site:{name:'Site com seu nome',price:'a partir de R$ 790',tag:'Site'}
@@ -638,7 +769,7 @@ footer a{color:var(--ink);font-weight:600}
     Object.keys(s).forEach(function(k){ if(s[k]>max||(s[k]===max&&k===a)){ max=s[k]; best=k; } });
     var svc=SERVICES[best];
     var why={
-      app:'O seu cliente resolve tudo no celular: agendar, pagar e ser atendido. É o caminho para ter o seu negócio sempre à mão dele.',
+      app:'Comece pela função mais importante para o seu cliente e escolha a primeira loja: App Store ou Google Play.',
       landing:'Uma página direta, pensada para o visitante virar contato. É o jeito mais rápido de começar a atrair clientes.',
       sistema:'Tirar a operação das planilhas e centralizar em um painel feito para o seu fluxo, com cada pessoa vendo só o que precisa.',
       site:'Um site com o seu nome, rápido e bem estruturado, para o Google entender o que você faz e o cliente chamar com um toque.'
